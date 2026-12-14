@@ -1255,7 +1255,7 @@ impl MainWindow {
         let settings = window.settings();
         window.conversation.set_toolbar(settings.toolbar.as_deref());
         window.list.set_pull_to_refresh(settings.pull_to_refresh);
-        crate::booking_reader::apply(&settings, window.core.demo);
+        mailrs_client::booking_reader::apply(&settings, window.core.demo);
         crate::ui::thread_row::show_booking_marks(settings.show_booking_cards);
         window.list.set_appearance(
             settings.preview_lines,
@@ -1817,7 +1817,7 @@ impl MainWindow {
             // The title holds the address, which may carry an "&".
             let banner = adw::Banner::builder()
                 .use_markup(false)
-                .title(crate::certificate::banner_title(&account.email))
+                .title(mailrs_client::certificate::banner_title(&account.email))
                 .button_label(gettext("Review Certificate"))
                 .revealed(true)
                 .build();
@@ -4740,7 +4740,7 @@ impl MainWindow {
             Effect::ListShape => self.listing.change(|screen| Some(screen.list_shape())),
             Effect::PullToRefresh => self.list.set_pull_to_refresh(settings.pull_to_refresh),
             Effect::Bookings => {
-                crate::booking_reader::apply(&settings, self.core.demo);
+                mailrs_client::booking_reader::apply(&settings, self.core.demo);
                 crate::ui::thread_row::show_booking_marks(settings.show_booking_cards);
                 self.list.rebind();
             }
