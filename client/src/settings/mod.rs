@@ -71,6 +71,10 @@ pub struct Settings {
     /// computer whose graphics driver leaves them blank. Read once at
     /// startup, before the web engine starts.
     pub software_rendering: bool,
+    /// On macOS, in a build with the native windows, open the SwiftUI main
+    /// window and composer instead of GTK's. Read once at startup, so a
+    /// change waits for a restart. Other builds keep it and never read it.
+    pub native_mac_window: bool,
     pub color_scheme: ColorScheme,
     /// The locale the interface speaks, such as `pt_PT`. Empty follows the
     /// desktop. Read once at startup, since GTK reads its own locale then
@@ -668,6 +672,7 @@ impl Default for Settings {
             toolbar: None,
             sidebar: SidebarLayout::default(),
             software_rendering: false,
+            native_mac_window: false,
             color_scheme: ColorScheme::System,
             language: String::new(),
             notifications: true,
