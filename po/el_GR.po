@@ -264,111 +264,6 @@ msgstr "Αδύνατη η σύνδεση με το GitHub για έλεγχο ε
 msgid "Penguin Mail keeps syncing with no window open"
 msgstr "Το Penguin Mail συνεχίζει τον συγχρονισμό χωρίς ανοιχτό παράθυρο"
 
-#: app/src/certificate.rs:24
-msgid "This Server’s Certificate Changed"
-msgstr "Το πιστοποιητικό αυτού του διακομιστή άλλαξε"
-
-#: app/src/certificate.rs:27
-msgid ""
-"{server} shows a different certificate from the one you accepted. A server "
-"shows a new one when it renews its certificate. Someone between you and the "
-"server could also have put theirs in its place, and could then read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"Ο {server} εμφανίζει διαφορετικό πιστοποιητικό από αυτό που αποδεχτήκατε. "
-"Ένας διακομιστής εμφανίζει νέο όταν ανανεώνει το πιστοποιητικό του. Κάποιος "
-"ανάμεσα σε εσάς και τον διακομιστή θα μπορούσε επίσης να έχει βάλει το δικό "
-"του και να διαβάζει την αλληλογραφία σας. Ελέγξτε το αποτύπωμα με όποιον "
-"διαχειρίζεται τον διακομιστή πριν το αποδεχτείτε."
-
-#: app/src/certificate.rs:34
-msgid "Review This Certificate"
-msgstr "Έλεγχος αυτού του πιστοποιητικού"
-
-#: app/src/certificate.rs:37
-msgid ""
-"{server} shows a certificate your computer does not trust. If it is not your "
-"server’s certificate, someone between you and the server could read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"Ο {server} εμφανίζει ένα πιστοποιητικό που ο υπολογιστής σας δεν "
-"εμπιστεύεται. Αν δεν είναι το πιστοποιητικό του διακομιστή σας, κάποιος "
-"ανάμεσα σε εσάς και τον διακομιστή θα μπορούσε να διαβάζει την αλληλογραφία "
-"σας. Ελέγξτε το αποτύπωμα με όποιον διαχειρίζεται τον διακομιστή πριν το "
-"αποδεχτείτε."
-
-#: app/src/certificate.rs:48
-msgid ""
-"No authority your computer trusts issued it, or the server signed it itself."
-msgstr ""
-"Καμία αρχή που εμπιστεύεται ο υπολογιστής σας δεν το εξέδωσε, ή ο "
-"διακομιστής το υπέγραψε μόνος του."
-
-#: app/src/certificate.rs:51 app/src/certificate.rs:67
-msgid "It does not cover the name {host}."
-msgstr "Δεν καλύπτει το όνομα {host}."
-
-#: app/src/certificate.rs:54
-msgid "It has expired."
-msgstr "Έχει λήξει."
-
-#: app/src/certificate.rs:55
-msgid "It is not valid yet."
-msgstr "Δεν ισχύει ακόμη."
-
-#: app/src/certificate.rs:56
-msgid "Your computer refused it."
-msgstr "Ο υπολογιστής σας το απέρριψε."
-
-#: app/src/certificate.rs:72
-msgid "Why it was refused"
-msgstr "Γιατί απορρίφθηκε"
-
-#: app/src/certificate.rs:74
-msgid "Fingerprint you accepted"
-msgstr "Αποτύπωμα που αποδεχτήκατε"
-
-#: app/src/certificate.rs:76
-msgid "Fingerprint now (SHA-256)"
-msgstr "Αποτύπωμα τώρα (SHA-256)"
-
-#: app/src/certificate.rs:82
-msgid "Fingerprint (SHA-256)"
-msgstr "Αποτύπωμα (SHA-256)"
-
-#: app/src/certificate.rs:89
-msgid "Names it covers"
-msgstr "Ονόματα που καλύπτει"
-
-#: app/src/certificate.rs:93
-msgid "{issuer} (the server signed it itself)"
-msgstr "{issuer} (ο διακομιστής το υπέγραψε μόνος του)"
-
-#: app/src/certificate.rs:99
-msgid "Issued by"
-msgstr "Εκδότης"
-
-#: app/src/certificate.rs:101
-msgid "Valid"
-msgstr "Ισχύει"
-
-#: app/src/certificate.rs:103
-msgid "{from} to {to}"
-msgstr "{from} έως {to}"
-
-#: app/src/certificate.rs:121
-msgid "Review the server’s certificate to keep syncing"
-msgstr ""
-"Ελέγξτε το πιστοποιητικό του διακομιστή για να συνεχιστεί ο συγχρονισμός"
-
-#: app/src/certificate.rs:127
-msgid "{address} needs you to review its server’s certificate."
-msgstr ""
-"Ο λογαριασμός {address} χρειάζεται τον έλεγχό σας στο πιστοποιητικό του "
-"διακομιστή του."
-
 #: app/src/keyring_plug.rs:70
 msgid ""
 "Penguin Mail cannot save sign-ins until the snap can reach your keyring. Run "
@@ -378,7 +273,7 @@ msgstr ""
 "αποκτήσει πρόσβαση στην κλειδοθήκη σας. Εκτελέστε {command} σε ένα τερματικό "
 "και, στη συνέχεια, επανεκκινήστε το Penguin Mail."
 
-#: app/src/main.rs:69
+#: app/src/main.rs:67
 msgid ""
 "Usage: penguin-mail [--background] [--demo] [--compose [mailto:ADDRESS]] "
 "[FILE.ics]\n"
@@ -402,20 +297,20 @@ msgstr ""
 "  FILE.ics       άνοιγμα αρχείου ημερολογίου, για προσθήκη των συμβάντων του "
 "σε ημερολόγιο"
 
-#: app/src/main.rs:316
+#: app/src/main.rs:314
 msgid "penguin-mail: unknown option {option}"
 msgstr "penguin-mail: άγνωστη επιλογή {option}"
 
-#: app/src/main.rs:343 app/src/main.rs:599 app/src/ui/about.rs:57
+#: app/src/main.rs:341 app/src/main.rs:597 app/src/ui/about.rs:57
 #: app/src/ui/window.rs:1043
 msgid "Penguin Mail"
 msgstr "Penguin Mail"
 
-#: app/src/main.rs:584
+#: app/src/main.rs:582
 msgid "Penguin Mail Could Not Start"
 msgstr "Δεν ήταν δυνατή η εκκίνηση του Penguin Mail"
 
-#: app/src/main.rs:589 app/src/ui/about.rs:192
+#: app/src/main.rs:587 app/src/ui/about.rs:192
 msgid "Report a Problem"
 msgstr "Αναφορά προβλήματος"
 
@@ -11858,6 +11753,10 @@ msgstr "%a, %-d %b %Y"
 msgid "%a %-d"
 msgstr "%a %-d"
 
+#: client/src/booking_words.rs:89
+msgid "{from} to {to}"
+msgstr "{from} έως {to}"
+
 #: client/src/booking_words.rs:109
 msgid "{count} night"
 msgid_plural "{count} nights"
@@ -12079,6 +11978,107 @@ msgstr "Καμία απάντηση ακόμη"
 #: client/src/calendar_words.rs:805
 msgid "{time} {city}"
 msgstr "{time} {city}"
+
+#: client/src/certificate.rs:24
+msgid "This Server’s Certificate Changed"
+msgstr "Το πιστοποιητικό αυτού του διακομιστή άλλαξε"
+
+#: client/src/certificate.rs:27
+msgid ""
+"{server} shows a different certificate from the one you accepted. A server "
+"shows a new one when it renews its certificate. Someone between you and the "
+"server could also have put theirs in its place, and could then read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"Ο {server} εμφανίζει διαφορετικό πιστοποιητικό από αυτό που αποδεχτήκατε. "
+"Ένας διακομιστής εμφανίζει νέο όταν ανανεώνει το πιστοποιητικό του. Κάποιος "
+"ανάμεσα σε εσάς και τον διακομιστή θα μπορούσε επίσης να έχει βάλει το δικό "
+"του και να διαβάζει την αλληλογραφία σας. Ελέγξτε το αποτύπωμα με όποιον "
+"διαχειρίζεται τον διακομιστή πριν το αποδεχτείτε."
+
+#: client/src/certificate.rs:34
+msgid "Review This Certificate"
+msgstr "Έλεγχος αυτού του πιστοποιητικού"
+
+#: client/src/certificate.rs:37
+msgid ""
+"{server} shows a certificate your computer does not trust. If it is not your "
+"server’s certificate, someone between you and the server could read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"Ο {server} εμφανίζει ένα πιστοποιητικό που ο υπολογιστής σας δεν "
+"εμπιστεύεται. Αν δεν είναι το πιστοποιητικό του διακομιστή σας, κάποιος "
+"ανάμεσα σε εσάς και τον διακομιστή θα μπορούσε να διαβάζει την αλληλογραφία "
+"σας. Ελέγξτε το αποτύπωμα με όποιον διαχειρίζεται τον διακομιστή πριν το "
+"αποδεχτείτε."
+
+#: client/src/certificate.rs:48
+msgid ""
+"No authority your computer trusts issued it, or the server signed it itself."
+msgstr ""
+"Καμία αρχή που εμπιστεύεται ο υπολογιστής σας δεν το εξέδωσε, ή ο "
+"διακομιστής το υπέγραψε μόνος του."
+
+#: client/src/certificate.rs:51 client/src/certificate.rs:67
+msgid "It does not cover the name {host}."
+msgstr "Δεν καλύπτει το όνομα {host}."
+
+#: client/src/certificate.rs:54
+msgid "It has expired."
+msgstr "Έχει λήξει."
+
+#: client/src/certificate.rs:55
+msgid "It is not valid yet."
+msgstr "Δεν ισχύει ακόμη."
+
+#: client/src/certificate.rs:56
+msgid "Your computer refused it."
+msgstr "Ο υπολογιστής σας το απέρριψε."
+
+#: client/src/certificate.rs:72
+msgid "Why it was refused"
+msgstr "Γιατί απορρίφθηκε"
+
+#: client/src/certificate.rs:74
+msgid "Fingerprint you accepted"
+msgstr "Αποτύπωμα που αποδεχτήκατε"
+
+#: client/src/certificate.rs:76
+msgid "Fingerprint now (SHA-256)"
+msgstr "Αποτύπωμα τώρα (SHA-256)"
+
+#: client/src/certificate.rs:82
+msgid "Fingerprint (SHA-256)"
+msgstr "Αποτύπωμα (SHA-256)"
+
+#: client/src/certificate.rs:89
+msgid "Names it covers"
+msgstr "Ονόματα που καλύπτει"
+
+#: client/src/certificate.rs:93
+msgid "{issuer} (the server signed it itself)"
+msgstr "{issuer} (ο διακομιστής το υπέγραψε μόνος του)"
+
+#: client/src/certificate.rs:99
+msgid "Issued by"
+msgstr "Εκδότης"
+
+#: client/src/certificate.rs:101
+msgid "Valid"
+msgstr "Ισχύει"
+
+#: client/src/certificate.rs:121
+msgid "Review the server’s certificate to keep syncing"
+msgstr ""
+"Ελέγξτε το πιστοποιητικό του διακομιστή για να συνεχιστεί ο συγχρονισμός"
+
+#: client/src/certificate.rs:127
+msgid "{address} needs you to review its server’s certificate."
+msgstr ""
+"Ο λογαριασμός {address} χρειάζεται τον έλεγχό σας στο πιστοποιητικό του "
+"διακομιστή του."
 
 #: client/src/compose.rs:694 client/src/compose.rs:3725
 msgid "Add at least one recipient."

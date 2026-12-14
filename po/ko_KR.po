@@ -251,103 +251,6 @@ msgstr "GitHub에 연결하여 업데이트를 확인할 수 없습니다"
 msgid "Penguin Mail keeps syncing with no window open"
 msgstr "열린 창이 없어도 Penguin Mail은 동기화를 계속합니다"
 
-#: app/src/certificate.rs:24
-msgid "This Server’s Certificate Changed"
-msgstr "이 서버의 인증서가 바뀌었습니다"
-
-#: app/src/certificate.rs:27
-msgid ""
-"{server} shows a different certificate from the one you accepted. A server "
-"shows a new one when it renews its certificate. Someone between you and the "
-"server could also have put theirs in its place, and could then read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"{server}이(가) 수락하신 인증서와 다른 인증서를 보여 줍니다. 서버는 인증서를 "
-"갱신하면 새 인증서를 보여 줍니다. 하지만 사용자와 서버 사이에 있는 누군가가 "
-"자신의 인증서로 바꿔 놓고 메일을 읽을 수도 있습니다. 수락하기 전에 서버를 운"
-"영하는 사람에게 지문을 확인하세요."
-
-#: app/src/certificate.rs:34
-msgid "Review This Certificate"
-msgstr "이 인증서 검토"
-
-#: app/src/certificate.rs:37
-msgid ""
-"{server} shows a certificate your computer does not trust. If it is not your "
-"server’s certificate, someone between you and the server could read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"{server}이(가) 컴퓨터가 신뢰하지 않는 인증서를 보여 줍니다. 서버의 인증서가 "
-"아니라면 사용자와 서버 사이에 있는 누군가가 메일을 읽을 수 있습니다. 수락하"
-"기 전에 서버를 운영하는 사람에게 지문을 확인하세요."
-
-#: app/src/certificate.rs:48
-msgid ""
-"No authority your computer trusts issued it, or the server signed it itself."
-msgstr "컴퓨터가 신뢰하는 기관이 발급하지 않았거나, 서버가 직접 서명했습니다."
-
-#: app/src/certificate.rs:51 app/src/certificate.rs:67
-msgid "It does not cover the name {host}."
-msgstr "이름 {host}을(를) 포함하지 않습니다."
-
-#: app/src/certificate.rs:54
-msgid "It has expired."
-msgstr "만료되었습니다."
-
-#: app/src/certificate.rs:55
-msgid "It is not valid yet."
-msgstr "아직 유효하지 않습니다."
-
-#: app/src/certificate.rs:56
-msgid "Your computer refused it."
-msgstr "컴퓨터가 거부했습니다."
-
-#: app/src/certificate.rs:72
-msgid "Why it was refused"
-msgstr "거부된 이유"
-
-#: app/src/certificate.rs:74
-msgid "Fingerprint you accepted"
-msgstr "수락한 지문"
-
-#: app/src/certificate.rs:76
-msgid "Fingerprint now (SHA-256)"
-msgstr "현재 지문 (SHA-256)"
-
-#: app/src/certificate.rs:82
-msgid "Fingerprint (SHA-256)"
-msgstr "지문 (SHA-256)"
-
-#: app/src/certificate.rs:89
-msgid "Names it covers"
-msgstr "포함된 이름"
-
-#: app/src/certificate.rs:93
-msgid "{issuer} (the server signed it itself)"
-msgstr "{issuer} (서버가 직접 서명함)"
-
-#: app/src/certificate.rs:99
-msgid "Issued by"
-msgstr "발급자"
-
-#: app/src/certificate.rs:101
-msgid "Valid"
-msgstr "유효 기간"
-
-#: app/src/certificate.rs:103
-msgid "{from} to {to}"
-msgstr "{from}부터 {to}까지"
-
-#: app/src/certificate.rs:121
-msgid "Review the server’s certificate to keep syncing"
-msgstr "동기화를 계속하려면 서버의 인증서를 검토하세요"
-
-#: app/src/certificate.rs:127
-msgid "{address} needs you to review its server’s certificate."
-msgstr "{address}의 서버 인증서를 검토해야 합니다."
-
 #: app/src/keyring_plug.rs:70
 msgid ""
 "Penguin Mail cannot save sign-ins until the snap can reach your keyring. Run "
@@ -356,7 +259,7 @@ msgstr ""
 "snap이 키 모음에 접근해야 로그인 정보를 저장할 수 있습니다. 터미널에서 "
 "{command}을(를) 실행한 후 Penguin Mail을 다시 시작하세요."
 
-#: app/src/main.rs:69
+#: app/src/main.rs:67
 msgid ""
 "Usage: penguin-mail [--background] [--demo] [--compose [mailto:ADDRESS]] "
 "[FILE.ics]\n"
@@ -378,20 +281,20 @@ msgstr ""
 "  mailto:...     --compose mailto:...와 같음\n"
 "  FILE.ics       캘린더 파일을 열어 일정을 캘린더에 추가"
 
-#: app/src/main.rs:316
+#: app/src/main.rs:314
 msgid "penguin-mail: unknown option {option}"
 msgstr "penguin-mail: 알 수 없는 옵션 {option}"
 
-#: app/src/main.rs:343 app/src/main.rs:599 app/src/ui/about.rs:57
+#: app/src/main.rs:341 app/src/main.rs:597 app/src/ui/about.rs:57
 #: app/src/ui/window.rs:1043
 msgid "Penguin Mail"
 msgstr "Penguin Mail"
 
-#: app/src/main.rs:584
+#: app/src/main.rs:582
 msgid "Penguin Mail Could Not Start"
 msgstr "Penguin Mail을 시작할 수 없습니다"
 
-#: app/src/main.rs:589 app/src/ui/about.rs:192
+#: app/src/main.rs:587 app/src/ui/about.rs:192
 msgid "Report a Problem"
 msgstr "문제 보고"
 
@@ -11392,6 +11295,10 @@ msgstr "%Y년 %-m월 %-d일 %a"
 msgid "%a %-d"
 msgstr "%-d일 %a"
 
+#: client/src/booking_words.rs:89
+msgid "{from} to {to}"
+msgstr "{from}부터 {to}까지"
+
 #: client/src/booking_words.rs:109
 msgid "{count} night"
 msgid_plural "{count} nights"
@@ -11604,6 +11511,99 @@ msgstr "아직 응답 없음"
 #: client/src/calendar_words.rs:805
 msgid "{time} {city}"
 msgstr "{time} {city}"
+
+#: client/src/certificate.rs:24
+msgid "This Server’s Certificate Changed"
+msgstr "이 서버의 인증서가 바뀌었습니다"
+
+#: client/src/certificate.rs:27
+msgid ""
+"{server} shows a different certificate from the one you accepted. A server "
+"shows a new one when it renews its certificate. Someone between you and the "
+"server could also have put theirs in its place, and could then read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"{server}이(가) 수락하신 인증서와 다른 인증서를 보여 줍니다. 서버는 인증서를 "
+"갱신하면 새 인증서를 보여 줍니다. 하지만 사용자와 서버 사이에 있는 누군가가 "
+"자신의 인증서로 바꿔 놓고 메일을 읽을 수도 있습니다. 수락하기 전에 서버를 운"
+"영하는 사람에게 지문을 확인하세요."
+
+#: client/src/certificate.rs:34
+msgid "Review This Certificate"
+msgstr "이 인증서 검토"
+
+#: client/src/certificate.rs:37
+msgid ""
+"{server} shows a certificate your computer does not trust. If it is not your "
+"server’s certificate, someone between you and the server could read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"{server}이(가) 컴퓨터가 신뢰하지 않는 인증서를 보여 줍니다. 서버의 인증서가 "
+"아니라면 사용자와 서버 사이에 있는 누군가가 메일을 읽을 수 있습니다. 수락하"
+"기 전에 서버를 운영하는 사람에게 지문을 확인하세요."
+
+#: client/src/certificate.rs:48
+msgid ""
+"No authority your computer trusts issued it, or the server signed it itself."
+msgstr "컴퓨터가 신뢰하는 기관이 발급하지 않았거나, 서버가 직접 서명했습니다."
+
+#: client/src/certificate.rs:51 client/src/certificate.rs:67
+msgid "It does not cover the name {host}."
+msgstr "이름 {host}을(를) 포함하지 않습니다."
+
+#: client/src/certificate.rs:54
+msgid "It has expired."
+msgstr "만료되었습니다."
+
+#: client/src/certificate.rs:55
+msgid "It is not valid yet."
+msgstr "아직 유효하지 않습니다."
+
+#: client/src/certificate.rs:56
+msgid "Your computer refused it."
+msgstr "컴퓨터가 거부했습니다."
+
+#: client/src/certificate.rs:72
+msgid "Why it was refused"
+msgstr "거부된 이유"
+
+#: client/src/certificate.rs:74
+msgid "Fingerprint you accepted"
+msgstr "수락한 지문"
+
+#: client/src/certificate.rs:76
+msgid "Fingerprint now (SHA-256)"
+msgstr "현재 지문 (SHA-256)"
+
+#: client/src/certificate.rs:82
+msgid "Fingerprint (SHA-256)"
+msgstr "지문 (SHA-256)"
+
+#: client/src/certificate.rs:89
+msgid "Names it covers"
+msgstr "포함된 이름"
+
+#: client/src/certificate.rs:93
+msgid "{issuer} (the server signed it itself)"
+msgstr "{issuer} (서버가 직접 서명함)"
+
+#: client/src/certificate.rs:99
+msgid "Issued by"
+msgstr "발급자"
+
+#: client/src/certificate.rs:101
+msgid "Valid"
+msgstr "유효 기간"
+
+#: client/src/certificate.rs:121
+msgid "Review the server’s certificate to keep syncing"
+msgstr "동기화를 계속하려면 서버의 인증서를 검토하세요"
+
+#: client/src/certificate.rs:127
+msgid "{address} needs you to review its server’s certificate."
+msgstr "{address}의 서버 인증서를 검토해야 합니다."
 
 #: client/src/compose.rs:694 client/src/compose.rs:3725
 msgid "Add at least one recipient."

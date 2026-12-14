@@ -264,106 +264,6 @@ msgstr "Не удалось подключиться к GitHub для прове
 msgid "Penguin Mail keeps syncing with no window open"
 msgstr "Penguin Mail продолжает синхронизацию без открытого окна"
 
-#: app/src/certificate.rs:24
-msgid "This Server’s Certificate Changed"
-msgstr "Сертификат этого сервера изменился"
-
-#: app/src/certificate.rs:27
-msgid ""
-"{server} shows a different certificate from the one you accepted. A server "
-"shows a new one when it renews its certificate. Someone between you and the "
-"server could also have put theirs in its place, and could then read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"Сервер {server} показывает не тот сертификат, который вы приняли. Новый "
-"сертификат сервер показывает, когда обновляет его. Но кто-то между вами и "
-"сервером мог подставить свой и читать вашу почту. Прежде чем принять "
-"сертификат, сверьте отпечаток с тем, кто отвечает за сервер."
-
-#: app/src/certificate.rs:34
-msgid "Review This Certificate"
-msgstr "Проверьте этот сертификат"
-
-#: app/src/certificate.rs:37
-msgid ""
-"{server} shows a certificate your computer does not trust. If it is not your "
-"server’s certificate, someone between you and the server could read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"Сервер {server} показывает сертификат, которому ваш компьютер не доверяет. "
-"Если это не сертификат вашего сервера, кто-то между вами и сервером может "
-"читать вашу почту. Прежде чем принять сертификат, сверьте отпечаток с тем, "
-"кто отвечает за сервер."
-
-#: app/src/certificate.rs:48
-msgid ""
-"No authority your computer trusts issued it, or the server signed it itself."
-msgstr ""
-"Его не выдал ни один центр, которому доверяет ваш компьютер, или сервер "
-"подписал его сам."
-
-#: app/src/certificate.rs:51 app/src/certificate.rs:67
-msgid "It does not cover the name {host}."
-msgstr "Он не относится к имени {host}."
-
-#: app/src/certificate.rs:54
-msgid "It has expired."
-msgstr "Срок его действия истёк."
-
-#: app/src/certificate.rs:55
-msgid "It is not valid yet."
-msgstr "Он ещё не действует."
-
-#: app/src/certificate.rs:56
-msgid "Your computer refused it."
-msgstr "Ваш компьютер его отклонил."
-
-#: app/src/certificate.rs:72
-msgid "Why it was refused"
-msgstr "Почему он отклонён"
-
-#: app/src/certificate.rs:74
-msgid "Fingerprint you accepted"
-msgstr "Отпечаток, который вы приняли"
-
-#: app/src/certificate.rs:76
-msgid "Fingerprint now (SHA-256)"
-msgstr "Отпечаток сейчас (SHA-256)"
-
-#: app/src/certificate.rs:82
-msgid "Fingerprint (SHA-256)"
-msgstr "Отпечаток (SHA-256)"
-
-#: app/src/certificate.rs:89
-msgid "Names it covers"
-msgstr "Имена, к которым он относится"
-
-#: app/src/certificate.rs:93
-msgid "{issuer} (the server signed it itself)"
-msgstr "{issuer} (сервер подписал его сам)"
-
-#: app/src/certificate.rs:99
-msgid "Issued by"
-msgstr "Кем выдан"
-
-#: app/src/certificate.rs:101
-msgid "Valid"
-msgstr "Действителен"
-
-#: app/src/certificate.rs:103
-msgid "{from} to {to}"
-msgstr "с {from} по {to}"
-
-#: app/src/certificate.rs:121
-msgid "Review the server’s certificate to keep syncing"
-msgstr "Проверьте сертификат сервера, чтобы синхронизация продолжилась"
-
-#: app/src/certificate.rs:127
-msgid "{address} needs you to review its server’s certificate."
-msgstr "Для {address} нужно проверить сертификат сервера."
-
 #: app/src/keyring_plug.rs:70
 msgid ""
 "Penguin Mail cannot save sign-ins until the snap can reach your keyring. Run "
@@ -373,7 +273,7 @@ msgstr ""
 "к вашей связке ключей. Выполните {command} в терминале, затем перезапустите "
 "Penguin Mail."
 
-#: app/src/main.rs:69
+#: app/src/main.rs:67
 msgid ""
 "Usage: penguin-mail [--background] [--demo] [--compose [mailto:ADDRESS]] "
 "[FILE.ics]\n"
@@ -398,20 +298,20 @@ msgstr ""
 "  ФАЙЛ.ics       открыть файл календаря, чтобы добавить его события в "
 "календарь"
 
-#: app/src/main.rs:316
+#: app/src/main.rs:314
 msgid "penguin-mail: unknown option {option}"
 msgstr "penguin-mail: неизвестный параметр {option}"
 
-#: app/src/main.rs:343 app/src/main.rs:599 app/src/ui/about.rs:57
+#: app/src/main.rs:341 app/src/main.rs:597 app/src/ui/about.rs:57
 #: app/src/ui/window.rs:1043
 msgid "Penguin Mail"
 msgstr "Penguin Mail"
 
-#: app/src/main.rs:584
+#: app/src/main.rs:582
 msgid "Penguin Mail Could Not Start"
 msgstr "Не удалось запустить Penguin Mail"
 
-#: app/src/main.rs:589 app/src/ui/about.rs:192
+#: app/src/main.rs:587 app/src/ui/about.rs:192
 msgid "Report a Problem"
 msgstr "Сообщить о проблеме"
 
@@ -11811,6 +11711,10 @@ msgstr "%a, %-d %b %Y"
 msgid "%a %-d"
 msgstr "%a %-d"
 
+#: client/src/booking_words.rs:89
+msgid "{from} to {to}"
+msgstr "с {from} по {to}"
+
 #: client/src/booking_words.rs:109
 msgid "{count} night"
 msgid_plural "{count} nights"
@@ -12041,6 +11945,102 @@ msgstr "Ответа пока нет"
 #: client/src/calendar_words.rs:805
 msgid "{time} {city}"
 msgstr "{time} {city}"
+
+#: client/src/certificate.rs:24
+msgid "This Server’s Certificate Changed"
+msgstr "Сертификат этого сервера изменился"
+
+#: client/src/certificate.rs:27
+msgid ""
+"{server} shows a different certificate from the one you accepted. A server "
+"shows a new one when it renews its certificate. Someone between you and the "
+"server could also have put theirs in its place, and could then read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"Сервер {server} показывает не тот сертификат, который вы приняли. Новый "
+"сертификат сервер показывает, когда обновляет его. Но кто-то между вами и "
+"сервером мог подставить свой и читать вашу почту. Прежде чем принять "
+"сертификат, сверьте отпечаток с тем, кто отвечает за сервер."
+
+#: client/src/certificate.rs:34
+msgid "Review This Certificate"
+msgstr "Проверьте этот сертификат"
+
+#: client/src/certificate.rs:37
+msgid ""
+"{server} shows a certificate your computer does not trust. If it is not your "
+"server’s certificate, someone between you and the server could read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"Сервер {server} показывает сертификат, которому ваш компьютер не доверяет. "
+"Если это не сертификат вашего сервера, кто-то между вами и сервером может "
+"читать вашу почту. Прежде чем принять сертификат, сверьте отпечаток с тем, "
+"кто отвечает за сервер."
+
+#: client/src/certificate.rs:48
+msgid ""
+"No authority your computer trusts issued it, or the server signed it itself."
+msgstr ""
+"Его не выдал ни один центр, которому доверяет ваш компьютер, или сервер "
+"подписал его сам."
+
+#: client/src/certificate.rs:51 client/src/certificate.rs:67
+msgid "It does not cover the name {host}."
+msgstr "Он не относится к имени {host}."
+
+#: client/src/certificate.rs:54
+msgid "It has expired."
+msgstr "Срок его действия истёк."
+
+#: client/src/certificate.rs:55
+msgid "It is not valid yet."
+msgstr "Он ещё не действует."
+
+#: client/src/certificate.rs:56
+msgid "Your computer refused it."
+msgstr "Ваш компьютер его отклонил."
+
+#: client/src/certificate.rs:72
+msgid "Why it was refused"
+msgstr "Почему он отклонён"
+
+#: client/src/certificate.rs:74
+msgid "Fingerprint you accepted"
+msgstr "Отпечаток, который вы приняли"
+
+#: client/src/certificate.rs:76
+msgid "Fingerprint now (SHA-256)"
+msgstr "Отпечаток сейчас (SHA-256)"
+
+#: client/src/certificate.rs:82
+msgid "Fingerprint (SHA-256)"
+msgstr "Отпечаток (SHA-256)"
+
+#: client/src/certificate.rs:89
+msgid "Names it covers"
+msgstr "Имена, к которым он относится"
+
+#: client/src/certificate.rs:93
+msgid "{issuer} (the server signed it itself)"
+msgstr "{issuer} (сервер подписал его сам)"
+
+#: client/src/certificate.rs:99
+msgid "Issued by"
+msgstr "Кем выдан"
+
+#: client/src/certificate.rs:101
+msgid "Valid"
+msgstr "Действителен"
+
+#: client/src/certificate.rs:121
+msgid "Review the server’s certificate to keep syncing"
+msgstr "Проверьте сертификат сервера, чтобы синхронизация продолжилась"
+
+#: client/src/certificate.rs:127
+msgid "{address} needs you to review its server’s certificate."
+msgstr "Для {address} нужно проверить сертификат сервера."
 
 #: client/src/compose.rs:694 client/src/compose.rs:3725
 msgid "Add at least one recipient."

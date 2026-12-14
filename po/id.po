@@ -256,106 +256,6 @@ msgstr "Tidak dapat menghubungi GitHub untuk memeriksa pembaruan"
 msgid "Penguin Mail keeps syncing with no window open"
 msgstr "Penguin Mail terus menyinkronkan meskipun tidak ada jendela terbuka"
 
-#: app/src/certificate.rs:24
-msgid "This Server’s Certificate Changed"
-msgstr "Sertifikat server ini berubah"
-
-#: app/src/certificate.rs:27
-msgid ""
-"{server} shows a different certificate from the one you accepted. A server "
-"shows a new one when it renews its certificate. Someone between you and the "
-"server could also have put theirs in its place, and could then read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"{server} menampilkan sertifikat yang berbeda dari yang Anda terima. Server "
-"menampilkan sertifikat baru saat memperbaruinya. Namun, seseorang di antara "
-"Anda dan server juga bisa memasang sertifikatnya sendiri lalu membaca surel "
-"Anda. Periksa sidik jari dengan pengelola server sebelum Anda menerimanya."
-
-#: app/src/certificate.rs:34
-msgid "Review This Certificate"
-msgstr "Periksa Sertifikat Ini"
-
-#: app/src/certificate.rs:37
-msgid ""
-"{server} shows a certificate your computer does not trust. If it is not your "
-"server’s certificate, someone between you and the server could read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"{server} menampilkan sertifikat yang tidak dipercaya komputer Anda. Jika itu "
-"bukan sertifikat server Anda, seseorang di antara Anda dan server bisa "
-"membaca surel Anda. Periksa sidik jari dengan pengelola server sebelum Anda "
-"menerimanya."
-
-#: app/src/certificate.rs:48
-msgid ""
-"No authority your computer trusts issued it, or the server signed it itself."
-msgstr ""
-"Tidak ada otoritas tepercaya di komputer Anda yang menerbitkannya, atau "
-"server menandatanganinya sendiri."
-
-#: app/src/certificate.rs:51 app/src/certificate.rs:67
-msgid "It does not cover the name {host}."
-msgstr "Sertifikat ini tidak mencakup nama {host}."
-
-#: app/src/certificate.rs:54
-msgid "It has expired."
-msgstr "Sertifikat ini sudah kedaluwarsa."
-
-#: app/src/certificate.rs:55
-msgid "It is not valid yet."
-msgstr "Sertifikat ini belum berlaku."
-
-#: app/src/certificate.rs:56
-msgid "Your computer refused it."
-msgstr "Komputer Anda menolaknya."
-
-#: app/src/certificate.rs:72
-msgid "Why it was refused"
-msgstr "Alasan penolakan"
-
-#: app/src/certificate.rs:74
-msgid "Fingerprint you accepted"
-msgstr "Sidik jari yang Anda terima"
-
-#: app/src/certificate.rs:76
-msgid "Fingerprint now (SHA-256)"
-msgstr "Sidik jari sekarang (SHA-256)"
-
-#: app/src/certificate.rs:82
-msgid "Fingerprint (SHA-256)"
-msgstr "Sidik jari (SHA-256)"
-
-#: app/src/certificate.rs:89
-msgid "Names it covers"
-msgstr "Nama yang dicakup"
-
-#: app/src/certificate.rs:93
-msgid "{issuer} (the server signed it itself)"
-msgstr "{issuer} (server menandatanganinya sendiri)"
-
-#: app/src/certificate.rs:99
-msgid "Issued by"
-msgstr "Diterbitkan oleh"
-
-#: app/src/certificate.rs:101
-msgid "Valid"
-msgstr "Berlaku"
-
-#: app/src/certificate.rs:103
-msgid "{from} to {to}"
-msgstr "{from} sampai {to}"
-
-#: app/src/certificate.rs:121
-msgid "Review the server’s certificate to keep syncing"
-msgstr "Periksa sertifikat server agar sinkronisasi tetap berjalan"
-
-#: app/src/certificate.rs:127
-msgid "{address} needs you to review its server’s certificate."
-msgstr "{address} memerlukan pemeriksaan Anda atas sertifikat servernya."
-
 #: app/src/keyring_plug.rs:70
 msgid ""
 "Penguin Mail cannot save sign-ins until the snap can reach your keyring. Run "
@@ -365,7 +265,7 @@ msgstr ""
 "gantungan kunci Anda. Jalankan {command} di terminal, lalu mulai ulang "
 "Penguin Mail."
 
-#: app/src/main.rs:69
+#: app/src/main.rs:67
 msgid ""
 "Usage: penguin-mail [--background] [--demo] [--compose [mailto:ADDRESS]] "
 "[FILE.ics]\n"
@@ -388,20 +288,20 @@ msgstr ""
 "  mailto:...     sama dengan --compose mailto:...\n"
 "  FILE.ics       buka berkas kalender untuk menambahkan acaranya ke kalender"
 
-#: app/src/main.rs:316
+#: app/src/main.rs:314
 msgid "penguin-mail: unknown option {option}"
 msgstr "penguin-mail: opsi tidak dikenal {option}"
 
-#: app/src/main.rs:343 app/src/main.rs:599 app/src/ui/about.rs:57
+#: app/src/main.rs:341 app/src/main.rs:597 app/src/ui/about.rs:57
 #: app/src/ui/window.rs:1043
 msgid "Penguin Mail"
 msgstr "Penguin Mail"
 
-#: app/src/main.rs:584
+#: app/src/main.rs:582
 msgid "Penguin Mail Could Not Start"
 msgstr "Penguin Mail Tidak Dapat Dimulai"
 
-#: app/src/main.rs:589 app/src/ui/about.rs:192
+#: app/src/main.rs:587 app/src/ui/about.rs:192
 msgid "Report a Problem"
 msgstr "Laporkan Masalah"
 
@@ -11656,6 +11556,10 @@ msgstr "%a, %-d %b %Y"
 msgid "%a %-d"
 msgstr "%a %-d"
 
+#: client/src/booking_words.rs:89
+msgid "{from} to {to}"
+msgstr "{from} sampai {to}"
+
 #: client/src/booking_words.rs:109
 msgid "{count} night"
 msgid_plural "{count} nights"
@@ -11877,6 +11781,102 @@ msgstr "Belum ada jawaban"
 #: client/src/calendar_words.rs:805
 msgid "{time} {city}"
 msgstr "{time} {city}"
+
+#: client/src/certificate.rs:24
+msgid "This Server’s Certificate Changed"
+msgstr "Sertifikat server ini berubah"
+
+#: client/src/certificate.rs:27
+msgid ""
+"{server} shows a different certificate from the one you accepted. A server "
+"shows a new one when it renews its certificate. Someone between you and the "
+"server could also have put theirs in its place, and could then read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"{server} menampilkan sertifikat yang berbeda dari yang Anda terima. Server "
+"menampilkan sertifikat baru saat memperbaruinya. Namun, seseorang di antara "
+"Anda dan server juga bisa memasang sertifikatnya sendiri lalu membaca surel "
+"Anda. Periksa sidik jari dengan pengelola server sebelum Anda menerimanya."
+
+#: client/src/certificate.rs:34
+msgid "Review This Certificate"
+msgstr "Periksa Sertifikat Ini"
+
+#: client/src/certificate.rs:37
+msgid ""
+"{server} shows a certificate your computer does not trust. If it is not your "
+"server’s certificate, someone between you and the server could read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"{server} menampilkan sertifikat yang tidak dipercaya komputer Anda. Jika itu "
+"bukan sertifikat server Anda, seseorang di antara Anda dan server bisa "
+"membaca surel Anda. Periksa sidik jari dengan pengelola server sebelum Anda "
+"menerimanya."
+
+#: client/src/certificate.rs:48
+msgid ""
+"No authority your computer trusts issued it, or the server signed it itself."
+msgstr ""
+"Tidak ada otoritas tepercaya di komputer Anda yang menerbitkannya, atau "
+"server menandatanganinya sendiri."
+
+#: client/src/certificate.rs:51 client/src/certificate.rs:67
+msgid "It does not cover the name {host}."
+msgstr "Sertifikat ini tidak mencakup nama {host}."
+
+#: client/src/certificate.rs:54
+msgid "It has expired."
+msgstr "Sertifikat ini sudah kedaluwarsa."
+
+#: client/src/certificate.rs:55
+msgid "It is not valid yet."
+msgstr "Sertifikat ini belum berlaku."
+
+#: client/src/certificate.rs:56
+msgid "Your computer refused it."
+msgstr "Komputer Anda menolaknya."
+
+#: client/src/certificate.rs:72
+msgid "Why it was refused"
+msgstr "Alasan penolakan"
+
+#: client/src/certificate.rs:74
+msgid "Fingerprint you accepted"
+msgstr "Sidik jari yang Anda terima"
+
+#: client/src/certificate.rs:76
+msgid "Fingerprint now (SHA-256)"
+msgstr "Sidik jari sekarang (SHA-256)"
+
+#: client/src/certificate.rs:82
+msgid "Fingerprint (SHA-256)"
+msgstr "Sidik jari (SHA-256)"
+
+#: client/src/certificate.rs:89
+msgid "Names it covers"
+msgstr "Nama yang dicakup"
+
+#: client/src/certificate.rs:93
+msgid "{issuer} (the server signed it itself)"
+msgstr "{issuer} (server menandatanganinya sendiri)"
+
+#: client/src/certificate.rs:99
+msgid "Issued by"
+msgstr "Diterbitkan oleh"
+
+#: client/src/certificate.rs:101
+msgid "Valid"
+msgstr "Berlaku"
+
+#: client/src/certificate.rs:121
+msgid "Review the server’s certificate to keep syncing"
+msgstr "Periksa sertifikat server agar sinkronisasi tetap berjalan"
+
+#: client/src/certificate.rs:127
+msgid "{address} needs you to review its server’s certificate."
+msgstr "{address} memerlukan pemeriksaan Anda atas sertifikat servernya."
 
 #: client/src/compose.rs:694 client/src/compose.rs:3725
 msgid "Add at least one recipient."

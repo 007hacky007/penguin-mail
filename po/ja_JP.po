@@ -255,106 +255,6 @@ msgstr "更新の確認のために GitHub に接続できませんでした"
 msgid "Penguin Mail keeps syncing with no window open"
 msgstr "Penguin Mail はウィンドウを閉じても同期を続けます"
 
-#: app/src/certificate.rs:24
-msgid "This Server’s Certificate Changed"
-msgstr "このサーバーの証明書が変わりました"
-
-#: app/src/certificate.rs:27
-msgid ""
-"{server} shows a different certificate from the one you accepted. A server "
-"shows a new one when it renews its certificate. Someone between you and the "
-"server could also have put theirs in its place, and could then read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"{server} は、承認した証明書とは別の証明書を示しています。サーバーが証明書を更"
-"新すると、新しい証明書が示されます。ただし、あなたとサーバーの間にいる誰かが"
-"自分の証明書に差し替え、メールを読んでいる可能性もあります。承認する前に、"
-"サーバーの管理者にフィンガープリントを確認してください。"
-
-#: app/src/certificate.rs:34
-msgid "Review This Certificate"
-msgstr "この証明書を確認"
-
-#: app/src/certificate.rs:37
-msgid ""
-"{server} shows a certificate your computer does not trust. If it is not your "
-"server’s certificate, someone between you and the server could read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"{server} は、お使いのコンピューターが信頼していない証明書を示しています。サー"
-"バーの証明書でない場合、あなたとサーバーの間にいる誰かがメールを読めるおそれ"
-"があります。承認する前に、サーバーの管理者にフィンガープリントを確認してくだ"
-"さい。"
-
-#: app/src/certificate.rs:48
-msgid ""
-"No authority your computer trusts issued it, or the server signed it itself."
-msgstr ""
-"コンピューターが信頼する認証局が発行したものではないか、サーバーが自分で署名"
-"したものです。"
-
-#: app/src/certificate.rs:51 app/src/certificate.rs:67
-msgid "It does not cover the name {host}."
-msgstr "名前 {host} には対応していません。"
-
-#: app/src/certificate.rs:54
-msgid "It has expired."
-msgstr "有効期限が切れています。"
-
-#: app/src/certificate.rs:55
-msgid "It is not valid yet."
-msgstr "まだ有効ではありません。"
-
-#: app/src/certificate.rs:56
-msgid "Your computer refused it."
-msgstr "コンピューターが拒否しました。"
-
-#: app/src/certificate.rs:72
-msgid "Why it was refused"
-msgstr "拒否された理由"
-
-#: app/src/certificate.rs:74
-msgid "Fingerprint you accepted"
-msgstr "承認したフィンガープリント"
-
-#: app/src/certificate.rs:76
-msgid "Fingerprint now (SHA-256)"
-msgstr "現在のフィンガープリント (SHA-256)"
-
-#: app/src/certificate.rs:82
-msgid "Fingerprint (SHA-256)"
-msgstr "フィンガープリント (SHA-256)"
-
-#: app/src/certificate.rs:89
-msgid "Names it covers"
-msgstr "対応する名前"
-
-#: app/src/certificate.rs:93
-msgid "{issuer} (the server signed it itself)"
-msgstr "{issuer}（サーバーが自分で署名）"
-
-#: app/src/certificate.rs:99
-msgid "Issued by"
-msgstr "発行者"
-
-#: app/src/certificate.rs:101
-msgid "Valid"
-msgstr "有効期間"
-
-#: app/src/certificate.rs:103
-msgid "{from} to {to}"
-msgstr "{from}から{to}"
-
-#: app/src/certificate.rs:121
-msgid "Review the server’s certificate to keep syncing"
-msgstr "同期を続けるには、サーバーの証明書を確認してください"
-
-#: app/src/certificate.rs:127
-msgid "{address} needs you to review its server’s certificate."
-msgstr "{address} は、サーバーの証明書の確認を必要としています。"
-
 #: app/src/keyring_plug.rs:70
 msgid ""
 "Penguin Mail cannot save sign-ins until the snap can reach your keyring. Run "
@@ -364,7 +264,7 @@ msgstr ""
 "を保存できません。端末で {command} を実行してから Penguin Mail を再起動してく"
 "ださい。"
 
-#: app/src/main.rs:69
+#: app/src/main.rs:67
 msgid ""
 "Usage: penguin-mail [--background] [--demo] [--compose [mailto:ADDRESS]] "
 "[FILE.ics]\n"
@@ -386,20 +286,20 @@ msgstr ""
 "  mailto:...     --compose mailto:... と同じ\n"
 "  FILE.ics       カレンダーファイルを開いて予定をカレンダーに追加"
 
-#: app/src/main.rs:316
+#: app/src/main.rs:314
 msgid "penguin-mail: unknown option {option}"
 msgstr "penguin-mail: 不明なオプション {option}"
 
-#: app/src/main.rs:343 app/src/main.rs:599 app/src/ui/about.rs:57
+#: app/src/main.rs:341 app/src/main.rs:597 app/src/ui/about.rs:57
 #: app/src/ui/window.rs:1043
 msgid "Penguin Mail"
 msgstr "Penguin Mail"
 
-#: app/src/main.rs:584
+#: app/src/main.rs:582
 msgid "Penguin Mail Could Not Start"
 msgstr "Penguin Mail を起動できませんでした"
 
-#: app/src/main.rs:589 app/src/ui/about.rs:192
+#: app/src/main.rs:587 app/src/ui/about.rs:192
 msgid "Report a Problem"
 msgstr "問題を報告"
 
@@ -11460,6 +11360,10 @@ msgstr "%Y年%-m月%-d日（%a）"
 msgid "%a %-d"
 msgstr "%-d日（%a）"
 
+#: client/src/booking_words.rs:89
+msgid "{from} to {to}"
+msgstr "{from}から{to}"
+
 #: client/src/booking_words.rs:109
 msgid "{count} night"
 msgid_plural "{count} nights"
@@ -11672,6 +11576,102 @@ msgstr "未回答"
 #: client/src/calendar_words.rs:805
 msgid "{time} {city}"
 msgstr "{time} {city}"
+
+#: client/src/certificate.rs:24
+msgid "This Server’s Certificate Changed"
+msgstr "このサーバーの証明書が変わりました"
+
+#: client/src/certificate.rs:27
+msgid ""
+"{server} shows a different certificate from the one you accepted. A server "
+"shows a new one when it renews its certificate. Someone between you and the "
+"server could also have put theirs in its place, and could then read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"{server} は、承認した証明書とは別の証明書を示しています。サーバーが証明書を更"
+"新すると、新しい証明書が示されます。ただし、あなたとサーバーの間にいる誰かが"
+"自分の証明書に差し替え、メールを読んでいる可能性もあります。承認する前に、"
+"サーバーの管理者にフィンガープリントを確認してください。"
+
+#: client/src/certificate.rs:34
+msgid "Review This Certificate"
+msgstr "この証明書を確認"
+
+#: client/src/certificate.rs:37
+msgid ""
+"{server} shows a certificate your computer does not trust. If it is not your "
+"server’s certificate, someone between you and the server could read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"{server} は、お使いのコンピューターが信頼していない証明書を示しています。サー"
+"バーの証明書でない場合、あなたとサーバーの間にいる誰かがメールを読めるおそれ"
+"があります。承認する前に、サーバーの管理者にフィンガープリントを確認してくだ"
+"さい。"
+
+#: client/src/certificate.rs:48
+msgid ""
+"No authority your computer trusts issued it, or the server signed it itself."
+msgstr ""
+"コンピューターが信頼する認証局が発行したものではないか、サーバーが自分で署名"
+"したものです。"
+
+#: client/src/certificate.rs:51 client/src/certificate.rs:67
+msgid "It does not cover the name {host}."
+msgstr "名前 {host} には対応していません。"
+
+#: client/src/certificate.rs:54
+msgid "It has expired."
+msgstr "有効期限が切れています。"
+
+#: client/src/certificate.rs:55
+msgid "It is not valid yet."
+msgstr "まだ有効ではありません。"
+
+#: client/src/certificate.rs:56
+msgid "Your computer refused it."
+msgstr "コンピューターが拒否しました。"
+
+#: client/src/certificate.rs:72
+msgid "Why it was refused"
+msgstr "拒否された理由"
+
+#: client/src/certificate.rs:74
+msgid "Fingerprint you accepted"
+msgstr "承認したフィンガープリント"
+
+#: client/src/certificate.rs:76
+msgid "Fingerprint now (SHA-256)"
+msgstr "現在のフィンガープリント (SHA-256)"
+
+#: client/src/certificate.rs:82
+msgid "Fingerprint (SHA-256)"
+msgstr "フィンガープリント (SHA-256)"
+
+#: client/src/certificate.rs:89
+msgid "Names it covers"
+msgstr "対応する名前"
+
+#: client/src/certificate.rs:93
+msgid "{issuer} (the server signed it itself)"
+msgstr "{issuer}（サーバーが自分で署名）"
+
+#: client/src/certificate.rs:99
+msgid "Issued by"
+msgstr "発行者"
+
+#: client/src/certificate.rs:101
+msgid "Valid"
+msgstr "有効期間"
+
+#: client/src/certificate.rs:121
+msgid "Review the server’s certificate to keep syncing"
+msgstr "同期を続けるには、サーバーの証明書を確認してください"
+
+#: client/src/certificate.rs:127
+msgid "{address} needs you to review its server’s certificate."
+msgstr "{address} は、サーバーの証明書の確認を必要としています。"
 
 #: client/src/compose.rs:694 client/src/compose.rs:3725
 msgid "Add at least one recipient."

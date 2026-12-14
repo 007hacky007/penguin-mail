@@ -247,101 +247,6 @@ msgstr "无法连接至 GitHub 检查更新"
 msgid "Penguin Mail keeps syncing with no window open"
 msgstr "即使未打开窗口，Penguin Mail 也会持续同步"
 
-#: app/src/certificate.rs:24
-msgid "This Server’s Certificate Changed"
-msgstr "此服务器的证书已更改"
-
-#: app/src/certificate.rs:27
-msgid ""
-"{server} shows a different certificate from the one you accepted. A server "
-"shows a new one when it renews its certificate. Someone between you and the "
-"server could also have put theirs in its place, and could then read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"{server} 出示的证书与您接受过的不同。服务器更新证书后会出示新证书。但是，您与"
-"服务器之间的某个人也可能换上了自己的证书，从而读取您的邮件。接受之前，请向运"
-"营该服务器的人核对指纹。"
-
-#: app/src/certificate.rs:34
-msgid "Review This Certificate"
-msgstr "检查此证书"
-
-#: app/src/certificate.rs:37
-msgid ""
-"{server} shows a certificate your computer does not trust. If it is not your "
-"server’s certificate, someone between you and the server could read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"{server} 出示的证书不受您的电脑信任。如果这不是您服务器的证书，您与服务器之间"
-"的某个人就可能读取您的邮件。接受之前，请向运营该服务器的人核对指纹。"
-
-#: app/src/certificate.rs:48
-msgid ""
-"No authority your computer trusts issued it, or the server signed it itself."
-msgstr "不是您的电脑所信任的机构颁发的，或者服务器自行签署了它。"
-
-#: app/src/certificate.rs:51 app/src/certificate.rs:67
-msgid "It does not cover the name {host}."
-msgstr "它不涵盖名称 {host}。"
-
-#: app/src/certificate.rs:54
-msgid "It has expired."
-msgstr "它已过期。"
-
-#: app/src/certificate.rs:55
-msgid "It is not valid yet."
-msgstr "它尚未生效。"
-
-#: app/src/certificate.rs:56
-msgid "Your computer refused it."
-msgstr "您的电脑拒绝了它。"
-
-#: app/src/certificate.rs:72
-msgid "Why it was refused"
-msgstr "被拒绝的原因"
-
-#: app/src/certificate.rs:74
-msgid "Fingerprint you accepted"
-msgstr "您接受过的指纹"
-
-#: app/src/certificate.rs:76
-msgid "Fingerprint now (SHA-256)"
-msgstr "当前指纹 (SHA-256)"
-
-#: app/src/certificate.rs:82
-msgid "Fingerprint (SHA-256)"
-msgstr "指纹 (SHA-256)"
-
-#: app/src/certificate.rs:89
-msgid "Names it covers"
-msgstr "涵盖的名称"
-
-#: app/src/certificate.rs:93
-msgid "{issuer} (the server signed it itself)"
-msgstr "{issuer}（服务器自行签署）"
-
-#: app/src/certificate.rs:99
-msgid "Issued by"
-msgstr "颁发者"
-
-#: app/src/certificate.rs:101
-msgid "Valid"
-msgstr "有效期"
-
-#: app/src/certificate.rs:103
-msgid "{from} to {to}"
-msgstr "{from}至{to}"
-
-#: app/src/certificate.rs:121
-msgid "Review the server’s certificate to keep syncing"
-msgstr "检查服务器的证书，以继续同步"
-
-#: app/src/certificate.rs:127
-msgid "{address} needs you to review its server’s certificate."
-msgstr "{address} 需要您检查其服务器的证书。"
-
 #: app/src/keyring_plug.rs:70
 msgid ""
 "Penguin Mail cannot save sign-ins until the snap can reach your keyring. Run "
@@ -350,7 +255,7 @@ msgstr ""
 "此 snap 必须能访问密钥环，Penguin Mail 才能保存登录数据。请在终端中运行 "
 "{command}，再重新启动 Penguin Mail。"
 
-#: app/src/main.rs:69
+#: app/src/main.rs:67
 msgid ""
 "Usage: penguin-mail [--background] [--demo] [--compose [mailto:ADDRESS]] "
 "[FILE.ics]\n"
@@ -372,20 +277,20 @@ msgstr ""
 "  mailto:...     等同于 --compose mailto:...\n"
 "  FILE.ics       打开日历文件，将其中活动加入日历"
 
-#: app/src/main.rs:316
+#: app/src/main.rs:314
 msgid "penguin-mail: unknown option {option}"
 msgstr "penguin-mail：未知选项 {option}"
 
-#: app/src/main.rs:343 app/src/main.rs:599 app/src/ui/about.rs:57
+#: app/src/main.rs:341 app/src/main.rs:597 app/src/ui/about.rs:57
 #: app/src/ui/window.rs:1043
 msgid "Penguin Mail"
 msgstr "Penguin Mail"
 
-#: app/src/main.rs:584
+#: app/src/main.rs:582
 msgid "Penguin Mail Could Not Start"
 msgstr "Penguin Mail 无法启动"
 
-#: app/src/main.rs:589 app/src/ui/about.rs:192
+#: app/src/main.rs:587 app/src/ui/about.rs:192
 msgid "Report a Problem"
 msgstr "报告问题"
 
@@ -11175,6 +11080,10 @@ msgstr "%Y 年 %b %-d 日（周%a）"
 msgid "%a %-d"
 msgstr "%-d 日（周%a）"
 
+#: client/src/booking_words.rs:89
+msgid "{from} to {to}"
+msgstr "{from}至{to}"
+
 #: client/src/booking_words.rs:109
 msgid "{count} night"
 msgid_plural "{count} nights"
@@ -11387,6 +11296,97 @@ msgstr "尚未回复"
 #: client/src/calendar_words.rs:805
 msgid "{time} {city}"
 msgstr "{time} {city}"
+
+#: client/src/certificate.rs:24
+msgid "This Server’s Certificate Changed"
+msgstr "此服务器的证书已更改"
+
+#: client/src/certificate.rs:27
+msgid ""
+"{server} shows a different certificate from the one you accepted. A server "
+"shows a new one when it renews its certificate. Someone between you and the "
+"server could also have put theirs in its place, and could then read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"{server} 出示的证书与您接受过的不同。服务器更新证书后会出示新证书。但是，您与"
+"服务器之间的某个人也可能换上了自己的证书，从而读取您的邮件。接受之前，请向运"
+"营该服务器的人核对指纹。"
+
+#: client/src/certificate.rs:34
+msgid "Review This Certificate"
+msgstr "检查此证书"
+
+#: client/src/certificate.rs:37
+msgid ""
+"{server} shows a certificate your computer does not trust. If it is not your "
+"server’s certificate, someone between you and the server could read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"{server} 出示的证书不受您的电脑信任。如果这不是您服务器的证书，您与服务器之间"
+"的某个人就可能读取您的邮件。接受之前，请向运营该服务器的人核对指纹。"
+
+#: client/src/certificate.rs:48
+msgid ""
+"No authority your computer trusts issued it, or the server signed it itself."
+msgstr "不是您的电脑所信任的机构颁发的，或者服务器自行签署了它。"
+
+#: client/src/certificate.rs:51 client/src/certificate.rs:67
+msgid "It does not cover the name {host}."
+msgstr "它不涵盖名称 {host}。"
+
+#: client/src/certificate.rs:54
+msgid "It has expired."
+msgstr "它已过期。"
+
+#: client/src/certificate.rs:55
+msgid "It is not valid yet."
+msgstr "它尚未生效。"
+
+#: client/src/certificate.rs:56
+msgid "Your computer refused it."
+msgstr "您的电脑拒绝了它。"
+
+#: client/src/certificate.rs:72
+msgid "Why it was refused"
+msgstr "被拒绝的原因"
+
+#: client/src/certificate.rs:74
+msgid "Fingerprint you accepted"
+msgstr "您接受过的指纹"
+
+#: client/src/certificate.rs:76
+msgid "Fingerprint now (SHA-256)"
+msgstr "当前指纹 (SHA-256)"
+
+#: client/src/certificate.rs:82
+msgid "Fingerprint (SHA-256)"
+msgstr "指纹 (SHA-256)"
+
+#: client/src/certificate.rs:89
+msgid "Names it covers"
+msgstr "涵盖的名称"
+
+#: client/src/certificate.rs:93
+msgid "{issuer} (the server signed it itself)"
+msgstr "{issuer}（服务器自行签署）"
+
+#: client/src/certificate.rs:99
+msgid "Issued by"
+msgstr "颁发者"
+
+#: client/src/certificate.rs:101
+msgid "Valid"
+msgstr "有效期"
+
+#: client/src/certificate.rs:121
+msgid "Review the server’s certificate to keep syncing"
+msgstr "检查服务器的证书，以继续同步"
+
+#: client/src/certificate.rs:127
+msgid "{address} needs you to review its server’s certificate."
+msgstr "{address} 需要您检查其服务器的证书。"
 
 #: client/src/compose.rs:694 client/src/compose.rs:3725
 msgid "Add at least one recipient."

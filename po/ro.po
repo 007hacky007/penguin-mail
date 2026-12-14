@@ -264,107 +264,6 @@ msgstr "GitHub nu a putut fi accesat pentru verificarea actualizărilor"
 msgid "Penguin Mail keeps syncing with no window open"
 msgstr "Penguin Mail continuă sincronizarea fără nicio fereastră deschisă"
 
-#: app/src/certificate.rs:24
-msgid "This Server’s Certificate Changed"
-msgstr "Certificatul acestui server s-a schimbat"
-
-#: app/src/certificate.rs:27
-msgid ""
-"{server} shows a different certificate from the one you accepted. A server "
-"shows a new one when it renews its certificate. Someone between you and the "
-"server could also have put theirs in its place, and could then read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"{server} arată alt certificat decât cel pe care l-ați acceptat. Un server "
-"arată unul nou când își reînnoiește certificatul. Totuși, cineva aflat între "
-"dumneavoastră și server ar fi putut pune certificatul propriu și v-ar putea "
-"citi mesajele. Verificați amprenta cu cine administrează serverul înainte să "
-"îl acceptați."
-
-#: app/src/certificate.rs:34
-msgid "Review This Certificate"
-msgstr "Verificați acest certificat"
-
-#: app/src/certificate.rs:37
-msgid ""
-"{server} shows a certificate your computer does not trust. If it is not your "
-"server’s certificate, someone between you and the server could read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"{server} arată un certificat în care computerul dumneavoastră nu are "
-"încredere. Dacă nu este certificatul serverului dumneavoastră, cineva aflat "
-"între dumneavoastră și server ar putea citi mesajele. Verificați amprenta cu "
-"cine administrează serverul înainte să îl acceptați."
-
-#: app/src/certificate.rs:48
-msgid ""
-"No authority your computer trusts issued it, or the server signed it itself."
-msgstr ""
-"Nicio autoritate în care are încredere computerul dumneavoastră nu l-a emis, "
-"sau serverul l-a semnat singur."
-
-#: app/src/certificate.rs:51 app/src/certificate.rs:67
-msgid "It does not cover the name {host}."
-msgstr "Nu acoperă numele {host}."
-
-#: app/src/certificate.rs:54
-msgid "It has expired."
-msgstr "A expirat."
-
-#: app/src/certificate.rs:55
-msgid "It is not valid yet."
-msgstr "Încă nu este valid."
-
-#: app/src/certificate.rs:56
-msgid "Your computer refused it."
-msgstr "Computerul dumneavoastră l-a refuzat."
-
-#: app/src/certificate.rs:72
-msgid "Why it was refused"
-msgstr "De ce a fost refuzat"
-
-#: app/src/certificate.rs:74
-msgid "Fingerprint you accepted"
-msgstr "Amprenta pe care ați acceptat-o"
-
-#: app/src/certificate.rs:76
-msgid "Fingerprint now (SHA-256)"
-msgstr "Amprenta acum (SHA-256)"
-
-#: app/src/certificate.rs:82
-msgid "Fingerprint (SHA-256)"
-msgstr "Amprenta (SHA-256)"
-
-#: app/src/certificate.rs:89
-msgid "Names it covers"
-msgstr "Nume acoperite"
-
-#: app/src/certificate.rs:93
-msgid "{issuer} (the server signed it itself)"
-msgstr "{issuer} (serverul l-a semnat singur)"
-
-#: app/src/certificate.rs:99
-msgid "Issued by"
-msgstr "Emis de"
-
-#: app/src/certificate.rs:101
-msgid "Valid"
-msgstr "Valid"
-
-#: app/src/certificate.rs:103
-msgid "{from} to {to}"
-msgstr "de la {from} la {to}"
-
-#: app/src/certificate.rs:121
-msgid "Review the server’s certificate to keep syncing"
-msgstr "Verificați certificatul serverului ca sincronizarea să continue"
-
-#: app/src/certificate.rs:127
-msgid "{address} needs you to review its server’s certificate."
-msgstr "{address} are nevoie să verificați certificatul serverului său."
-
 #: app/src/keyring_plug.rs:70
 msgid ""
 "Penguin Mail cannot save sign-ins until the snap can reach your keyring. Run "
@@ -374,7 +273,7 @@ msgstr ""
 "accesa inelul de chei. Rulați {command} într-un terminal, apoi reporniți "
 "Penguin Mail."
 
-#: app/src/main.rs:69
+#: app/src/main.rs:67
 msgid ""
 "Usage: penguin-mail [--background] [--demo] [--compose [mailto:ADDRESS]] "
 "[FILE.ics]\n"
@@ -399,20 +298,20 @@ msgstr ""
 "  FIȘIER.ics     deschide un fișier de calendar, pentru a-i adăuga "
 "evenimentele într-un calendar"
 
-#: app/src/main.rs:316
+#: app/src/main.rs:314
 msgid "penguin-mail: unknown option {option}"
 msgstr "penguin-mail: opțiune necunoscută {option}"
 
-#: app/src/main.rs:343 app/src/main.rs:599 app/src/ui/about.rs:57
+#: app/src/main.rs:341 app/src/main.rs:597 app/src/ui/about.rs:57
 #: app/src/ui/window.rs:1043
 msgid "Penguin Mail"
 msgstr "Penguin Mail"
 
-#: app/src/main.rs:584
+#: app/src/main.rs:582
 msgid "Penguin Mail Could Not Start"
 msgstr "Penguin Mail nu a putut porni"
 
-#: app/src/main.rs:589 app/src/ui/about.rs:192
+#: app/src/main.rs:587 app/src/ui/about.rs:192
 msgid "Report a Problem"
 msgstr "Raportează o problemă"
 
@@ -11850,6 +11749,10 @@ msgstr "%a, %-d %b %Y"
 msgid "%a %-d"
 msgstr "%a %-d"
 
+#: client/src/booking_words.rs:89
+msgid "{from} to {to}"
+msgstr "de la {from} la {to}"
+
 #: client/src/booking_words.rs:109
 msgid "{count} night"
 msgid_plural "{count} nights"
@@ -12080,6 +11983,103 @@ msgstr "Niciun răspuns încă"
 #: client/src/calendar_words.rs:805
 msgid "{time} {city}"
 msgstr "{time} {city}"
+
+#: client/src/certificate.rs:24
+msgid "This Server’s Certificate Changed"
+msgstr "Certificatul acestui server s-a schimbat"
+
+#: client/src/certificate.rs:27
+msgid ""
+"{server} shows a different certificate from the one you accepted. A server "
+"shows a new one when it renews its certificate. Someone between you and the "
+"server could also have put theirs in its place, and could then read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"{server} arată alt certificat decât cel pe care l-ați acceptat. Un server "
+"arată unul nou când își reînnoiește certificatul. Totuși, cineva aflat între "
+"dumneavoastră și server ar fi putut pune certificatul propriu și v-ar putea "
+"citi mesajele. Verificați amprenta cu cine administrează serverul înainte să "
+"îl acceptați."
+
+#: client/src/certificate.rs:34
+msgid "Review This Certificate"
+msgstr "Verificați acest certificat"
+
+#: client/src/certificate.rs:37
+msgid ""
+"{server} shows a certificate your computer does not trust. If it is not your "
+"server’s certificate, someone between you and the server could read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"{server} arată un certificat în care computerul dumneavoastră nu are "
+"încredere. Dacă nu este certificatul serverului dumneavoastră, cineva aflat "
+"între dumneavoastră și server ar putea citi mesajele. Verificați amprenta cu "
+"cine administrează serverul înainte să îl acceptați."
+
+#: client/src/certificate.rs:48
+msgid ""
+"No authority your computer trusts issued it, or the server signed it itself."
+msgstr ""
+"Nicio autoritate în care are încredere computerul dumneavoastră nu l-a emis, "
+"sau serverul l-a semnat singur."
+
+#: client/src/certificate.rs:51 client/src/certificate.rs:67
+msgid "It does not cover the name {host}."
+msgstr "Nu acoperă numele {host}."
+
+#: client/src/certificate.rs:54
+msgid "It has expired."
+msgstr "A expirat."
+
+#: client/src/certificate.rs:55
+msgid "It is not valid yet."
+msgstr "Încă nu este valid."
+
+#: client/src/certificate.rs:56
+msgid "Your computer refused it."
+msgstr "Computerul dumneavoastră l-a refuzat."
+
+#: client/src/certificate.rs:72
+msgid "Why it was refused"
+msgstr "De ce a fost refuzat"
+
+#: client/src/certificate.rs:74
+msgid "Fingerprint you accepted"
+msgstr "Amprenta pe care ați acceptat-o"
+
+#: client/src/certificate.rs:76
+msgid "Fingerprint now (SHA-256)"
+msgstr "Amprenta acum (SHA-256)"
+
+#: client/src/certificate.rs:82
+msgid "Fingerprint (SHA-256)"
+msgstr "Amprenta (SHA-256)"
+
+#: client/src/certificate.rs:89
+msgid "Names it covers"
+msgstr "Nume acoperite"
+
+#: client/src/certificate.rs:93
+msgid "{issuer} (the server signed it itself)"
+msgstr "{issuer} (serverul l-a semnat singur)"
+
+#: client/src/certificate.rs:99
+msgid "Issued by"
+msgstr "Emis de"
+
+#: client/src/certificate.rs:101
+msgid "Valid"
+msgstr "Valid"
+
+#: client/src/certificate.rs:121
+msgid "Review the server’s certificate to keep syncing"
+msgstr "Verificați certificatul serverului ca sincronizarea să continue"
+
+#: client/src/certificate.rs:127
+msgid "{address} needs you to review its server’s certificate."
+msgstr "{address} are nevoie să verificați certificatul serverului său."
 
 #: client/src/compose.rs:694 client/src/compose.rs:3725
 msgid "Add at least one recipient."

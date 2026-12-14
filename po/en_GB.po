@@ -204,91 +204,11 @@ msgstr "Could not reach GitHub to check for updates"
 msgid "Penguin Mail keeps syncing with no window open"
 msgstr "Penguin Mail keeps syncing with no window open"
 
-#: app/src/certificate.rs:24
-msgid "This Server’s Certificate Changed"
-msgstr "This Server’s Certificate Changed"
-
-#: app/src/certificate.rs:27
-msgid "{server} shows a different certificate from the one you accepted. A server shows a new one when it renews its certificate. Someone between you and the server could also have put theirs in its place, and could then read your mail. Check the fingerprint with whoever runs the server before you accept it."
-msgstr "{server} shows a different certificate from the one you accepted. A server shows a new one when it renews its certificate. Someone between you and the server could also have put theirs in its place, and could then read your mail. Check the fingerprint with whoever runs the server before you accept it."
-
-#: app/src/certificate.rs:34
-msgid "Review This Certificate"
-msgstr "Review This Certificate"
-
-#: app/src/certificate.rs:37
-msgid "{server} shows a certificate your computer does not trust. If it is not your server’s certificate, someone between you and the server could read your mail. Check the fingerprint with whoever runs the server before you accept it."
-msgstr "{server} shows a certificate your computer does not trust. If it is not your server’s certificate, someone between you and the server could read your mail. Check the fingerprint with whoever runs the server before you accept it."
-
-#: app/src/certificate.rs:48
-msgid "No authority your computer trusts issued it, or the server signed it itself."
-msgstr "No authority your computer trusts issued it, or the server signed it itself."
-
-#: app/src/certificate.rs:51 app/src/certificate.rs:67
-msgid "It does not cover the name {host}."
-msgstr "It does not cover the name {host}."
-
-#: app/src/certificate.rs:54
-msgid "It has expired."
-msgstr "It has expired."
-
-#: app/src/certificate.rs:55
-msgid "It is not valid yet."
-msgstr "It is not valid yet."
-
-#: app/src/certificate.rs:56
-msgid "Your computer refused it."
-msgstr "Your computer refused it."
-
-#: app/src/certificate.rs:72
-msgid "Why it was refused"
-msgstr "Why it was refused"
-
-#: app/src/certificate.rs:74
-msgid "Fingerprint you accepted"
-msgstr "Fingerprint you accepted"
-
-#: app/src/certificate.rs:76
-msgid "Fingerprint now (SHA-256)"
-msgstr "Fingerprint now (SHA-256)"
-
-#: app/src/certificate.rs:82
-msgid "Fingerprint (SHA-256)"
-msgstr "Fingerprint (SHA-256)"
-
-#: app/src/certificate.rs:89
-msgid "Names it covers"
-msgstr "Names it covers"
-
-#: app/src/certificate.rs:93
-msgid "{issuer} (the server signed it itself)"
-msgstr "{issuer} (the server signed it itself)"
-
-#: app/src/certificate.rs:99
-msgid "Issued by"
-msgstr "Issued by"
-
-#: app/src/certificate.rs:101
-msgid "Valid"
-msgstr "Valid"
-
-#: app/src/certificate.rs:103
-msgid "{from} to {to}"
-msgstr "{from} to {to}"
-
-#: app/src/certificate.rs:121
-msgid "Review the server’s certificate to keep syncing"
-msgstr "Review the server’s certificate to keep syncing"
-
-#: app/src/certificate.rs:127
-msgid "{address} needs you to review its server’s certificate."
-msgstr "{address} needs you to review its server’s certificate."
-
 #: app/src/keyring_plug.rs:70
 msgid "Penguin Mail cannot save sign-ins until the snap can reach your keyring. Run {command} in a terminal, then restart Penguin Mail."
 msgstr "Penguin Mail cannot save sign-ins until the snap can reach your keyring. Run {command} in a terminal, then restart Penguin Mail."
 
-#: app/src/main.rs:69
+#: app/src/main.rs:67
 msgid ""
 "Usage: penguin-mail [--background] [--demo] [--compose [mailto:ADDRESS]] [FILE.ics]\n"
 "\n"
@@ -308,20 +228,20 @@ msgstr ""
 "  mailto:...     the same as --compose mailto:...\n"
 "  FILE.ics       open a calendar file, to add its events to a calendar"
 
-#: app/src/main.rs:316
+#: app/src/main.rs:314
 msgid "penguin-mail: unknown option {option}"
 msgstr "penguin-mail: unknown option {option}"
 
-#: app/src/main.rs:343 app/src/main.rs:599 app/src/ui/about.rs:57
+#: app/src/main.rs:341 app/src/main.rs:597 app/src/ui/about.rs:57
 #: app/src/ui/window.rs:1043
 msgid "Penguin Mail"
 msgstr "Penguin Mail"
 
-#: app/src/main.rs:584
+#: app/src/main.rs:582
 msgid "Penguin Mail Could Not Start"
 msgstr "Penguin Mail Could Not Start"
 
-#: app/src/main.rs:589 app/src/ui/about.rs:192
+#: app/src/main.rs:587 app/src/ui/about.rs:192
 msgid "Report a Problem"
 msgstr "Report a Problem"
 
@@ -10602,6 +10522,10 @@ msgstr "%a %-d %b %Y"
 msgid "%a %-d"
 msgstr "%a %-d"
 
+#: client/src/booking_words.rs:89
+msgid "{from} to {to}"
+msgstr "{from} to {to}"
+
 #: client/src/booking_words.rs:109
 msgid "{count} night"
 msgid_plural "{count} nights"
@@ -10823,6 +10747,82 @@ msgstr "No answer yet"
 #: client/src/calendar_words.rs:805
 msgid "{time} {city}"
 msgstr "{time} {city}"
+
+#: client/src/certificate.rs:24
+msgid "This Server’s Certificate Changed"
+msgstr "This Server’s Certificate Changed"
+
+#: client/src/certificate.rs:27
+msgid "{server} shows a different certificate from the one you accepted. A server shows a new one when it renews its certificate. Someone between you and the server could also have put theirs in its place, and could then read your mail. Check the fingerprint with whoever runs the server before you accept it."
+msgstr "{server} shows a different certificate from the one you accepted. A server shows a new one when it renews its certificate. Someone between you and the server could also have put theirs in its place, and could then read your mail. Check the fingerprint with whoever runs the server before you accept it."
+
+#: client/src/certificate.rs:34
+msgid "Review This Certificate"
+msgstr "Review This Certificate"
+
+#: client/src/certificate.rs:37
+msgid "{server} shows a certificate your computer does not trust. If it is not your server’s certificate, someone between you and the server could read your mail. Check the fingerprint with whoever runs the server before you accept it."
+msgstr "{server} shows a certificate your computer does not trust. If it is not your server’s certificate, someone between you and the server could read your mail. Check the fingerprint with whoever runs the server before you accept it."
+
+#: client/src/certificate.rs:48
+msgid "No authority your computer trusts issued it, or the server signed it itself."
+msgstr "No authority your computer trusts issued it, or the server signed it itself."
+
+#: client/src/certificate.rs:51 client/src/certificate.rs:67
+msgid "It does not cover the name {host}."
+msgstr "It does not cover the name {host}."
+
+#: client/src/certificate.rs:54
+msgid "It has expired."
+msgstr "It has expired."
+
+#: client/src/certificate.rs:55
+msgid "It is not valid yet."
+msgstr "It is not valid yet."
+
+#: client/src/certificate.rs:56
+msgid "Your computer refused it."
+msgstr "Your computer refused it."
+
+#: client/src/certificate.rs:72
+msgid "Why it was refused"
+msgstr "Why it was refused"
+
+#: client/src/certificate.rs:74
+msgid "Fingerprint you accepted"
+msgstr "Fingerprint you accepted"
+
+#: client/src/certificate.rs:76
+msgid "Fingerprint now (SHA-256)"
+msgstr "Fingerprint now (SHA-256)"
+
+#: client/src/certificate.rs:82
+msgid "Fingerprint (SHA-256)"
+msgstr "Fingerprint (SHA-256)"
+
+#: client/src/certificate.rs:89
+msgid "Names it covers"
+msgstr "Names it covers"
+
+#: client/src/certificate.rs:93
+msgid "{issuer} (the server signed it itself)"
+msgstr "{issuer} (the server signed it itself)"
+
+#: client/src/certificate.rs:99
+msgid "Issued by"
+msgstr "Issued by"
+
+#: client/src/certificate.rs:101
+msgid "Valid"
+msgstr "Valid"
+
+#: client/src/certificate.rs:121
+msgid "Review the server’s certificate to keep syncing"
+msgstr "Review the server’s certificate to keep syncing"
+
+#: client/src/certificate.rs:127
+msgid "{address} needs you to review its server’s certificate."
+msgstr "{address} needs you to review its server’s certificate."
 
 #: client/src/compose.rs:694 client/src/compose.rs:3725
 msgid "Add at least one recipient."

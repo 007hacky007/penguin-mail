@@ -259,106 +259,6 @@ msgstr "Güncellemeleri kontrol etmek için GitHub'a erişilemedi"
 msgid "Penguin Mail keeps syncing with no window open"
 msgstr "Penguin Mail, açık pencere olmasa da eşitlemeyi sürdürür"
 
-#: app/src/certificate.rs:24
-msgid "This Server’s Certificate Changed"
-msgstr "Bu sunucunun sertifikası değişti"
-
-#: app/src/certificate.rs:27
-msgid ""
-"{server} shows a different certificate from the one you accepted. A server "
-"shows a new one when it renews its certificate. Someone between you and the "
-"server could also have put theirs in its place, and could then read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"{server}, kabul ettiğiniz sertifikadan farklı bir sertifika gösteriyor. "
-"Sunucu sertifikasını yenilediğinde yenisini gösterir. Ancak sizinle sunucu "
-"arasındaki biri kendi sertifikasını koymuş ve postanızı okuyor da olabilir. "
-"Kabul etmeden önce parmak izini sunucuyu işleten kişiyle doğrulayın."
-
-#: app/src/certificate.rs:34
-msgid "Review This Certificate"
-msgstr "Bu Sertifikayı İncele"
-
-#: app/src/certificate.rs:37
-msgid ""
-"{server} shows a certificate your computer does not trust. If it is not your "
-"server’s certificate, someone between you and the server could read your "
-"mail. Check the fingerprint with whoever runs the server before you accept "
-"it."
-msgstr ""
-"{server}, bilgisayarınızın güvenmediği bir sertifika gösteriyor. Bu "
-"sunucunuzun sertifikası değilse sizinle sunucu arasındaki biri postanızı "
-"okuyabilir. Kabul etmeden önce parmak izini sunucuyu işleten kişiyle "
-"doğrulayın."
-
-#: app/src/certificate.rs:48
-msgid ""
-"No authority your computer trusts issued it, or the server signed it itself."
-msgstr ""
-"Bilgisayarınızın güvendiği bir otorite vermedi ya da sunucu onu kendisi "
-"imzaladı."
-
-#: app/src/certificate.rs:51 app/src/certificate.rs:67
-msgid "It does not cover the name {host}."
-msgstr "{host} adını kapsamıyor."
-
-#: app/src/certificate.rs:54
-msgid "It has expired."
-msgstr "Süresi dolmuş."
-
-#: app/src/certificate.rs:55
-msgid "It is not valid yet."
-msgstr "Henüz geçerli değil."
-
-#: app/src/certificate.rs:56
-msgid "Your computer refused it."
-msgstr "Bilgisayarınız reddetti."
-
-#: app/src/certificate.rs:72
-msgid "Why it was refused"
-msgstr "Neden reddedildi"
-
-#: app/src/certificate.rs:74
-msgid "Fingerprint you accepted"
-msgstr "Kabul ettiğiniz parmak izi"
-
-#: app/src/certificate.rs:76
-msgid "Fingerprint now (SHA-256)"
-msgstr "Şimdiki parmak izi (SHA-256)"
-
-#: app/src/certificate.rs:82
-msgid "Fingerprint (SHA-256)"
-msgstr "Parmak izi (SHA-256)"
-
-#: app/src/certificate.rs:89
-msgid "Names it covers"
-msgstr "Kapsadığı adlar"
-
-#: app/src/certificate.rs:93
-msgid "{issuer} (the server signed it itself)"
-msgstr "{issuer} (sunucu kendisi imzaladı)"
-
-#: app/src/certificate.rs:99
-msgid "Issued by"
-msgstr "Veren"
-
-#: app/src/certificate.rs:101
-msgid "Valid"
-msgstr "Geçerlilik"
-
-#: app/src/certificate.rs:103
-msgid "{from} to {to}"
-msgstr "{from} ile {to} arası"
-
-#: app/src/certificate.rs:121
-msgid "Review the server’s certificate to keep syncing"
-msgstr "Eşitlemenin sürmesi için sunucunun sertifikasını inceleyin"
-
-#: app/src/certificate.rs:127
-msgid "{address} needs you to review its server’s certificate."
-msgstr "{address} hesabı, sunucusunun sertifikasını incelemenizi bekliyor."
-
 #: app/src/keyring_plug.rs:70
 msgid ""
 "Penguin Mail cannot save sign-ins until the snap can reach your keyring. Run "
@@ -367,7 +267,7 @@ msgstr ""
 "Snap anahtarlığınıza erişene kadar Penguin Mail oturum açma bilgilerini "
 "kaydedemez. Uçbirimde {command} çalıştırıp Penguin Mail'i yeniden başlatın."
 
-#: app/src/main.rs:69
+#: app/src/main.rs:67
 msgid ""
 "Usage: penguin-mail [--background] [--demo] [--compose [mailto:ADDRESS]] "
 "[FILE.ics]\n"
@@ -389,20 +289,20 @@ msgstr ""
 "  mailto:...     --compose mailto:... ile aynı\n"
 "  FILE.ics       etkinliklerini takvime eklemek için takvim dosyası aç"
 
-#: app/src/main.rs:316
+#: app/src/main.rs:314
 msgid "penguin-mail: unknown option {option}"
 msgstr "penguin-mail: bilinmeyen seçenek {option}"
 
-#: app/src/main.rs:343 app/src/main.rs:599 app/src/ui/about.rs:57
+#: app/src/main.rs:341 app/src/main.rs:597 app/src/ui/about.rs:57
 #: app/src/ui/window.rs:1043
 msgid "Penguin Mail"
 msgstr "Penguin Mail"
 
-#: app/src/main.rs:584
+#: app/src/main.rs:582
 msgid "Penguin Mail Could Not Start"
 msgstr "Penguin Mail Başlatılamadı"
 
-#: app/src/main.rs:589 app/src/ui/about.rs:192
+#: app/src/main.rs:587 app/src/ui/about.rs:192
 msgid "Report a Problem"
 msgstr "Sorun Bildir"
 
@@ -11625,6 +11525,10 @@ msgstr "%a, %-d %b %Y"
 msgid "%a %-d"
 msgstr "%-d %a"
 
+#: client/src/booking_words.rs:89
+msgid "{from} to {to}"
+msgstr "{from} ile {to} arası"
+
 #: client/src/booking_words.rs:109
 msgid "{count} night"
 msgid_plural "{count} nights"
@@ -11846,6 +11750,102 @@ msgstr "Henüz yanıt yok"
 #: client/src/calendar_words.rs:805
 msgid "{time} {city}"
 msgstr "{time} {city}"
+
+#: client/src/certificate.rs:24
+msgid "This Server’s Certificate Changed"
+msgstr "Bu sunucunun sertifikası değişti"
+
+#: client/src/certificate.rs:27
+msgid ""
+"{server} shows a different certificate from the one you accepted. A server "
+"shows a new one when it renews its certificate. Someone between you and the "
+"server could also have put theirs in its place, and could then read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"{server}, kabul ettiğiniz sertifikadan farklı bir sertifika gösteriyor. "
+"Sunucu sertifikasını yenilediğinde yenisini gösterir. Ancak sizinle sunucu "
+"arasındaki biri kendi sertifikasını koymuş ve postanızı okuyor da olabilir. "
+"Kabul etmeden önce parmak izini sunucuyu işleten kişiyle doğrulayın."
+
+#: client/src/certificate.rs:34
+msgid "Review This Certificate"
+msgstr "Bu Sertifikayı İncele"
+
+#: client/src/certificate.rs:37
+msgid ""
+"{server} shows a certificate your computer does not trust. If it is not your "
+"server’s certificate, someone between you and the server could read your "
+"mail. Check the fingerprint with whoever runs the server before you accept "
+"it."
+msgstr ""
+"{server}, bilgisayarınızın güvenmediği bir sertifika gösteriyor. Bu "
+"sunucunuzun sertifikası değilse sizinle sunucu arasındaki biri postanızı "
+"okuyabilir. Kabul etmeden önce parmak izini sunucuyu işleten kişiyle "
+"doğrulayın."
+
+#: client/src/certificate.rs:48
+msgid ""
+"No authority your computer trusts issued it, or the server signed it itself."
+msgstr ""
+"Bilgisayarınızın güvendiği bir otorite vermedi ya da sunucu onu kendisi "
+"imzaladı."
+
+#: client/src/certificate.rs:51 client/src/certificate.rs:67
+msgid "It does not cover the name {host}."
+msgstr "{host} adını kapsamıyor."
+
+#: client/src/certificate.rs:54
+msgid "It has expired."
+msgstr "Süresi dolmuş."
+
+#: client/src/certificate.rs:55
+msgid "It is not valid yet."
+msgstr "Henüz geçerli değil."
+
+#: client/src/certificate.rs:56
+msgid "Your computer refused it."
+msgstr "Bilgisayarınız reddetti."
+
+#: client/src/certificate.rs:72
+msgid "Why it was refused"
+msgstr "Neden reddedildi"
+
+#: client/src/certificate.rs:74
+msgid "Fingerprint you accepted"
+msgstr "Kabul ettiğiniz parmak izi"
+
+#: client/src/certificate.rs:76
+msgid "Fingerprint now (SHA-256)"
+msgstr "Şimdiki parmak izi (SHA-256)"
+
+#: client/src/certificate.rs:82
+msgid "Fingerprint (SHA-256)"
+msgstr "Parmak izi (SHA-256)"
+
+#: client/src/certificate.rs:89
+msgid "Names it covers"
+msgstr "Kapsadığı adlar"
+
+#: client/src/certificate.rs:93
+msgid "{issuer} (the server signed it itself)"
+msgstr "{issuer} (sunucu kendisi imzaladı)"
+
+#: client/src/certificate.rs:99
+msgid "Issued by"
+msgstr "Veren"
+
+#: client/src/certificate.rs:101
+msgid "Valid"
+msgstr "Geçerlilik"
+
+#: client/src/certificate.rs:121
+msgid "Review the server’s certificate to keep syncing"
+msgstr "Eşitlemenin sürmesi için sunucunun sertifikasını inceleyin"
+
+#: client/src/certificate.rs:127
+msgid "{address} needs you to review its server’s certificate."
+msgstr "{address} hesabı, sunucusunun sertifikasını incelemenizi bekliyor."
 
 #: client/src/compose.rs:694 client/src/compose.rs:3725
 msgid "Add at least one recipient."
