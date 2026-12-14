@@ -31,7 +31,6 @@ use super::sidebar::Sidebar;
 use super::thread_list::{Picked, ThreadList};
 use super::{Mailbox, welcome};
 use crate::app::{App, Signature};
-use aftermath::Cause;
 use futures::FutureExt;
 use futures::future::{LocalBoxFuture, Shared};
 use mailrs_client::assistant::ToolRequest;
@@ -42,10 +41,12 @@ use mailrs_client::listing::on_screen::{self, OnScreen, Redraw, Reveal};
 use mailrs_client::offered::Filing;
 use mailrs_client::open_thread::OpenThread;
 use mailrs_client::permission::{Occasion, Permission};
+use mailrs_client::press::aftermath::{Cause, covers, leaves};
+use mailrs_client::press::reach::Reach;
+use mailrs_client::press::triage;
+use mailrs_client::press::{self, Press, PressEffects, Pressed, Question};
 use mailrs_client::settings::{Change, Effect, Settings};
 use mailrs_client::unread::Counted;
-use press::{Press, PressEffects, Pressed, Question};
-use reach::Reach;
 
 mod across;
 mod aftermath;
@@ -76,7 +77,6 @@ mod organize;
 mod outbox;
 mod pgp;
 mod pictures;
-mod press;
 pub(super) mod previews;
 mod reach;
 mod read_folder;
@@ -95,7 +95,6 @@ mod storage;
 mod thread;
 mod translation;
 mod trash;
-mod triage;
 mod undo_send;
 
 pub use notice::Notice;
@@ -2601,19 +2600,9 @@ impl MainWindow {
         // The rows leave and the toast shows now; the server may take a
         // while, behind a sync pass or a slow connection.
         let asked = targets.len();
-        let reading =
-            if history == History::Skip && action == MailAction::Triage(TriageAction::MarkRead) {
-                targets
-                    .iter()
-                    .cloned()
-                    .map(|target| self.list.begin_read(target))
-                    .collect()
-            } else {
-                Vec::new()
-            };
-        let leaving = aftermath::leaves(&action, &self.shown()).then(|| {
+        let leaving = leaves(&action, &self.shown()).then(|| {
             self.list
-                .retain(|row| !targets.iter().any(|target| aftermath::covers(target, row)));
+                .retain(|row| !targets.iter().any(|target| covers(target, row)));
             self.follow_selection();
             self.in_flight.leave(&targets)
         });
@@ -2753,7 +2742,7 @@ impl MainWindow {
             .css_classes(["flat"])
             .build();
         crate::ui::name(&inbox, &gettext("Move to Inbox"));
-        let into_inbox = crate::ui::moving::move_action(
+        let into_inbox = mailrs_client::moving::move_action(
             &from,
             &Mailbox::Standard {
                 account_id,
