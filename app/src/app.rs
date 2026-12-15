@@ -2586,8 +2586,6 @@ impl Counter for CoreCounts {
     }
 }
 
-/// The API and its enable page, when `err` is Google saying the Cloud
-/// project has that API switched off.
 /// Whether the new copy a restart spawned started, which lets this one
 /// leave. One that did not is logged, and this copy stays.
 fn started<T>(spawned: std::io::Result<T>) -> bool {
@@ -2600,6 +2598,8 @@ fn started<T>(spawned: std::io::Result<T>) -> bool {
     }
 }
 
+/// The API and its enable page, when `err` is Google saying the Cloud
+/// project has that API switched off.
 fn api_off(err: &anyhow::Error) -> Option<(String, String)> {
     use mailrs_gmail::GmailError;
     use mailrs_sync::{BackendError, SyncError};
