@@ -8,7 +8,6 @@ the [releases page](https://github.com/c9dev/penguin-mail/releases).
 ### New
 
 - On macOS, a native main window and composer can be turned on in Preferences.
-- On macOS, the demo can open in the native windows with `--demo --native-window`, and its switch in Preferences stays as you set it after Restart Now.
 - Create a rule from a message in the list or its menu, choosing its sender, recipient, subject or attachments. Sieve and local rules can also match a sender domain and its subdomains.
 - Send as Plain Text, in the composer's More menu, sends a message as plain text only, with no HTML version. Line breaks, quote marks and attachments stay.
 - A Signature Separator switch in Preferences, under Writing, leaves the "-- " line out above your signature, in the composer and in what you send. It stays on by default.
