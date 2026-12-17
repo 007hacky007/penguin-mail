@@ -71,10 +71,6 @@ pub struct Settings {
     /// computer whose graphics driver leaves them blank. Read once at
     /// startup, before the web engine starts.
     pub software_rendering: bool,
-    /// On macOS, in a build with the native windows, open the SwiftUI main
-    /// window and composer instead of GTK's. Read once at startup, so a
-    /// change waits for a restart. Other builds keep it and never read it.
-    pub native_mac_window: bool,
     pub color_scheme: ColorScheme,
     /// The locale the interface speaks, such as `pt_PT`. Empty follows the
     /// desktop. Read once at startup, since GTK reads its own locale then
@@ -672,7 +668,6 @@ impl Default for Settings {
             toolbar: None,
             sidebar: SidebarLayout::default(),
             software_rendering: false,
-            native_mac_window: false,
             color_scheme: ColorScheme::System,
             language: String::new(),
             notifications: true,
@@ -2273,8 +2268,7 @@ mod tests {
 
     #[test]
     fn a_demo_keeps_its_preferences_in_its_own_folder() {
-        // `--demo --native-window` turns the switch on in the demo's
-        // preferences, which must never be the person's own file.
+        // A demo's preferences must never be the person's own file.
         if std::env::var_os("MAILRS_SETTINGS").is_some() {
             return;
         }
@@ -2283,10 +2277,10 @@ mod tests {
         assert_eq!(path, folder.path().join("settings.toml"));
         assert_ne!(path, Settings::default_path());
         let settings = Settings {
-            native_mac_window: true,
+            software_rendering: true,
             ..Settings::default()
         };
         settings.save(&path).unwrap();
-        assert!(Settings::open(&path).settings.native_mac_window);
+        assert!(Settings::open(&path).settings.software_rendering);
     }
 }
