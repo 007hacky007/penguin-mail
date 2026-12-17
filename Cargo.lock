@@ -2862,6 +2862,7 @@ dependencies = [
  "oo7",
  "rand 0.10.4",
  "reqwest",
+ "security-framework",
  "serde",
  "serde_json",
  "sha2",
