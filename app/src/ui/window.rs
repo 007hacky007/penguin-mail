@@ -1277,9 +1277,9 @@ impl MainWindow {
         window.list.banner.connect_button_clicked(move |_| {
             let Some(win) = weak.upgrade() else { return };
             let accounts = win.accounts();
-            let account = win.sign_in_banner(&accounts).and_then(|banner| {
-                accounts.into_iter().find(|a| a.id == banner.account)
-            });
+            let account = win
+                .sign_in_banner(&accounts)
+                .and_then(|banner| accounts.into_iter().find(|a| a.id == banner.account));
             match account {
                 Some(account) => win.sign_in_again(account),
                 None => win.authorize(None),
