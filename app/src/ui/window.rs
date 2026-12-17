@@ -121,6 +121,7 @@ pub struct MainWindow {
     /// Mail actions still on their way to the server: the rows they took
     /// out of the list and the toast that speaks for them.
     in_flight: in_flight::InFlight,
+    toast_on_screen: in_flight::ToastOnScreen,
     /// Says a release is available, installing, waiting to restart, or failed.
     update_banner: adw::Banner,
     /// Says a snap cannot reach the keyring and gives the command that
@@ -967,6 +968,7 @@ impl MainWindow {
                 core: Rc::clone(&app.core),
                 toasts,
                 in_flight: in_flight::InFlight::default(),
+                toast_on_screen: in_flight::ToastOnScreen::default(),
                 update_banner,
                 keyring_banner,
                 grant_banners,
