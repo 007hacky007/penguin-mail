@@ -33,6 +33,7 @@ use super::{Mailbox, welcome};
 use crate::app::{App, Signature};
 use futures::FutureExt;
 use futures::future::{LocalBoxFuture, Shared};
+use mailrs_client::account_status;
 use mailrs_client::assistant::ToolRequest;
 use mailrs_client::compose::{self, ReplyKind};
 use mailrs_client::core::Core;
@@ -1275,10 +1276,10 @@ impl MainWindow {
         let weak = Rc::downgrade(&window);
         window.list.banner.connect_button_clicked(move |_| {
             let Some(win) = weak.upgrade() else { return };
-            let account = win
-                .accounts()
-                .into_iter()
-                .find(|a| win.wants_sign_in_banner(a));
+            let accounts = win.accounts();
+            let account = win.sign_in_banner(&accounts).and_then(|banner| {
+                accounts.into_iter().find(|a| a.id == banner.account)
+            });
             match account {
                 Some(account) => win.sign_in_again(account),
                 None => win.authorize(None),
@@ -1482,11 +1483,8 @@ impl MainWindow {
                 }
             });
         }
-        let reauth = data
-            .iter()
-            .map(|(a, _)| a)
-            .find(|a| self.wants_sign_in_banner(a))
-            .cloned();
+        let every: Vec<Account> = data.iter().map(|(a, _)| a.clone()).collect();
+        let reauth = self.sign_in_banner(&every);
         // A calendar account has no mailboxes, so the mail sidebar and
         // everything worded by what the accounts offer for mail is built
         // from the accounts that have mail. The calendar lists every
@@ -1564,18 +1562,9 @@ impl MainWindow {
         self.list
             .set_show_accounts(mailbox.account().is_none() && data.len() > 1);
         match &reauth {
-            Some(account) => {
-                let through_browser = self
-                    .app
-                    .upgrade()
-                    .is_some_and(|app| app.signs_in_through_browser(account.id));
-                self.list
-                    .banner
-                    .set_title(&mailrs_client::add_account::sign_in_again_banner(
-                        &account.email,
-                        through_browser,
-                    ));
-                self.list.banner.set_button_label(Some(&gettext("Sign In")));
+            Some(banner) => {
+                self.list.banner.set_title(&banner.title);
+                self.list.banner.set_button_label(Some(&banner.button));
                 self.list.banner.set_revealed(true);
             }
             None => self.list.banner.set_revealed(false),
@@ -1731,28 +1720,30 @@ impl MainWindow {
     /// One banner per account that waits for a certificate review. An
     /// account that already has one keeps its widget.
     fn rebuild_certificate_banners(self: &Rc<Self>, accounts: &[Account]) {
-        let waiting: HashSet<AccountId> = accounts
-            .iter()
-            .filter(|a| a.state == AccountState::NeedsCertificate)
-            .map(|a| a.id)
-            .collect();
+        let waiting: HashMap<AccountId, account_status::Banner> =
+            account_status::banners(accounts, &Default::default())
+                .into_iter()
+                .filter(|banner| banner.fix == account_status::Fix::ReviewCertificate)
+                .map(|banner| (banner.account, banner))
+                .collect();
         let mut widgets = self.certificate_banner_widgets.borrow_mut();
         widgets.retain(|id, banner| {
-            let keep = waiting.contains(id);
+            let keep = waiting.contains_key(id);
             if !keep {
                 self.grant_banners.remove(banner);
             }
             keep
         });
-        for account in accounts.iter().filter(|a| waiting.contains(&a.id)) {
+        for account in accounts.iter().filter(|a| waiting.contains_key(&a.id)) {
             if widgets.contains_key(&account.id) {
                 continue;
             }
+            let said = &waiting[&account.id];
             // The title holds the address, which may carry an "&".
             let banner = adw::Banner::builder()
                 .use_markup(false)
-                .title(mailrs_client::certificate::banner_title(&account.email))
-                .button_label(gettext("Review Certificate"))
+                .title(said.title.as_str())
+                .button_label(said.button.as_str())
                 .revealed(true)
                 .build();
             let (weak, account_id) = (Rc::downgrade(self), account.id);
@@ -1795,16 +1786,17 @@ impl MainWindow {
         });
     }
 
-    /// Whether `account` gets the Sign In banner: it needs to sign in again
-    /// and does not read through Online Accounts, whose banner says what
-    /// that needs.
-    fn wants_sign_in_banner(&self, account: &Account) -> bool {
-        account.state == AccountState::NeedsReauth
-            && !self
-                .app
-                .upgrade()
-                .and_then(|app| app.google_sign_in(account.id))
-                .is_some_and(|sign_in| sign_in.on_online_accounts())
+    /// The Sign In banner over the list, if some account needs it. One
+    /// that reads through Online Accounts has a banner of its own.
+    fn sign_in_banner(&self, accounts: &[Account]) -> Option<account_status::Banner> {
+        let facts = self
+            .app
+            .upgrade()
+            .map(|app| app.sign_in_facts())
+            .unwrap_or_default();
+        account_status::banners(accounts, &facts)
+            .into_iter()
+            .find(|banner| banner.fix == account_status::Fix::SignInAgain)
     }
 
     /// What the Online Accounts watch calls when something changed.
