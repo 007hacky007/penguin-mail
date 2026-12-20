@@ -6,16 +6,15 @@
 use std::rc::Rc;
 
 use adw::prelude::*;
+use mailrs_client::about::Page;
 use mailrs_domain::translate::{fill, gettext};
 
 use crate::update::State;
 
-pub(crate) const REPOSITORY: &str = "https://github.com/c9dev/penguin-mail";
-pub(crate) const DONATE_URL: &str = "https://github.com/sponsors/g0shed";
 
 /// The OS this build runs on, named in the About window's one-line
 /// description. A proper noun: translators keep it as it is.
-const OS_NAME: &str = if cfg!(target_os = "windows") {
+pub(crate) const OS_NAME: &str = if cfg!(target_os = "windows") {
     "Windows"
 } else if cfg!(target_os = "macos") {
     "macOS"
@@ -35,12 +34,7 @@ pub struct About {
 }
 
 impl About {
-    pub fn new(
-        can_update: bool,
-        store: &std::path::Path,
-        kept_here: &[String],
-        season: Option<mailrs_client::seasonal::Holiday>,
-    ) -> Rc<About> {
+    pub fn new(can_update: bool, page: &Page) -> Rc<About> {
         let content = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
             .spacing(6)
@@ -69,15 +63,15 @@ impl About {
         // A link, so the name opens the studio's site as the rows below
         // open theirs.
         let developer = gtk::Label::builder()
-            .label(r#"<a href="https://pivotd.com">Pivotd</a>"#)
+            .label(format!(
+                r#"<a href="{}">{}</a>"#,
+                page.developer_url, page.developer
+            ))
             .use_markup(true)
             .build();
         content.append(&developer);
 
-        let version = gtk::Label::new(Some(&fill(
-            &gettext("Version {version}"),
-            &[("version", env!("CARGO_PKG_VERSION"))],
-        )));
+        let version = gtk::Label::new(Some(&page.version));
         version.add_css_class("dim-label");
         version.set_margin_top(6);
         content.append(&version);
@@ -91,10 +85,7 @@ impl About {
         }
 
         let comments = gtk::Label::builder()
-            .label(fill(
-                &gettext("Mail and calendar for {os}. Your mail stays on your computer."),
-                &[("os", OS_NAME)],
-            ))
+            .label(&page.summary)
             .wrap(true)
             .justify(gtk::Justification::Center)
             .max_width_chars(40)
@@ -106,11 +97,11 @@ impl About {
         // file to back up and says whose mail it holds. The store runs in
         // WAL mode: while the app runs, a copy of this file alone can miss
         // the newest mail, so the line says to quit first.
-        if !kept_here.is_empty() {
+        if let Some(store) = &page.store {
             // A path breaks only after a "/": broken anywhere, "mailrs."
             // and "db" landed on two lines and read as two names.
             let path = gtk::Label::builder()
-                .label(path_markup(&store.display().to_string()))
+                .label(path_markup(store))
                 .use_markup(true)
                 .selectable(true)
                 .wrap(true)
@@ -121,7 +112,7 @@ impl About {
             path.add_css_class("caption");
             path.add_css_class("monospace");
             content.append(&path);
-            for line in kept_here {
+            for line in &page.kept_here {
                 let label = gtk::Label::builder()
                     .label(line)
                     .wrap(true)
@@ -169,7 +160,7 @@ impl About {
             .margin_top(24)
             .build();
         links.add_css_class("boxed-list");
-        let link = |title: String, subtitle: Option<&str>, uri: String| {
+        let link = |title: &str, subtitle: Option<&str>, uri: String| {
             let row = adw::ActionRow::builder()
                 .title(title)
                 .activatable(true)
@@ -188,23 +179,9 @@ impl About {
             });
             links.append(&row);
         };
-        link(
-            gettext("What's New"),
-            None,
-            format!("{REPOSITORY}/blob/main/CHANGELOG.md"),
-        );
-        link(gettext("Website"), None, REPOSITORY.into());
-        link(gettext("Donate"), None, DONATE_URL.into());
-        link(
-            gettext("Report a Problem"),
-            None,
-            format!("{REPOSITORY}/issues/new/choose"),
-        );
-        link(
-            gettext("License"),
-            Some("GPL-3.0-or-later"),
-            format!("{REPOSITORY}/blob/main/LICENSE"),
-        );
+        for item in &page.links {
+            link(&item.title, item.subtitle.as_deref(), item.url.clone());
+        }
         content.append(&links);
 
         let header = adw::HeaderBar::builder().show_title(false).build();
