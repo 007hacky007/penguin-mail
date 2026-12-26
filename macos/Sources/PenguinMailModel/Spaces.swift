@@ -21,6 +21,9 @@ public final class Spaces {
 
     private let mail: PenguinMail
     @ObservationIgnored private var ticket = 0
+    /// Switches Rust has not answered yet, and whether a look waits for them.
+    @ObservationIgnored private var switching = 0
+    @ObservationIgnored private var lookAfter = false
     /// Times a switch, when the person turned that on.
     @ObservationIgnored public let trace = SwitchTrace()
 
@@ -29,9 +32,15 @@ public final class Spaces {
     }
 
     /// Asks Rust how the switch reads now. Only the newest answer counts: a
-    /// slow read that comes back after a newer one does not undo it.
+    /// slow read that comes back after a newer one does not undo it. While
+    /// the person switches, a look could still read the page they leave, so
+    /// it waits until the switch is done.
     public func refresh() async {
         reads += 1
+        guard switching == 0 else {
+            lookAfter = true
+            return
+        }
         ticket += 1
         let mine = ticket
         guard let answer = try? await mail.spaces(), mine == ticket else { return }
@@ -44,8 +53,16 @@ public final class Spaces {
         if kind != shown { trace.begin(from: "\(shown)", to: "\(kind)") }
         ticket += 1
         let mine = ticket
-        guard let answer = try? await mail.showSpace(space: kind), mine == ticket else { return }
-        trace.note("Rust answered")
-        data = answer
+        switching += 1
+        let answer = try? await mail.showSpace(space: kind)
+        switching -= 1
+        if let answer, mine == ticket {
+            trace.note("Rust answered")
+            data = answer
+        }
+        if switching == 0, lookAfter {
+            lookAfter = false
+            await refresh()
+        }
     }
 }
