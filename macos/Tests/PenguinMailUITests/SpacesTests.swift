@@ -99,4 +99,29 @@ struct SpacesTests {
         let on = NewEventLook(NewEventData(enabled: true, name: "New Event (N)", types: []))
         #expect(on.enabled)
     }
+
+    /// The engine says something changed at the moment the person switches:
+    /// the look it causes may still read the old page.
+    @Test func aSwitchHoldsWhileTheEngineAsksForALook() async throws {
+        let mail = try PenguinMail.openOnOwnThread(demo: true, listener: Deaf())
+        defer { mail.close() }
+        let spaces = Spaces(mail: mail)
+        try await started(spaces)
+        for round in 0..<20 {
+            let want: SpaceKind = round % 2 == 0 ? .tasks : .mail
+            await spaces.show(want)
+            #expect(spaces.shown == want, "both are there to switch to")
+        }
+        var lost = 0
+        for round in 0..<200 {
+            let want: SpaceKind = round % 2 == 0 ? .tasks : .mail
+            async let shown: Void = spaces.show(want)
+            for _ in 0..<(round % 5) { await Task.yield() }
+            async let looked: Void = spaces.refresh()
+            _ = await (shown, looked)
+            if spaces.shown != want { lost += 1 }
+        }
+        try await leaveOnMail(spaces)
+        #expect(lost == 0)
+    }
 }
