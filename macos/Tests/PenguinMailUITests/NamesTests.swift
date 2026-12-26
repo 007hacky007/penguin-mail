@@ -13,7 +13,7 @@ import Testing
 struct NamesTests {
     /// One part of a window as a screen reader is given it.
     struct Part {
-        let role: String, name: String, value: String, place: String
+        let role: String, name: String, value: String, selected: Bool, place: String
     }
 
     static let controls: Set<String> = [
@@ -74,7 +74,7 @@ struct NamesTests {
             if path.count > 1 {
                 found.append(
                     Part(
-                        role: role, name: spoken, value: text(object, .value),
+                        role: role, name: spoken, value: text(object, .value), selected: selected(object),
                         place: path.joined(separator: " > ")))
             }
             guard !Self.whole.contains(role) else { return }
@@ -105,6 +105,15 @@ struct NamesTests {
         return object.responds(to: older) ? object.perform(older, with: question.rawValue)?.takeUnretainedValue() : nil
     }
 
+    private func selected(_ object: NSObject) -> Bool {
+        let question = #selector(NSAccessibilityProtocol.isAccessibilitySelected)
+        guard object.responds(to: question) else { return false }
+        // SwiftUI's parts answer without being of the protocol, and
+        // perform() reads no Bool.
+        typealias Answer = @convention(c) (NSObject, Selector) -> Bool
+        return unsafeBitCast(object.method(for: question), to: Answer.self)(object, question)
+    }
+
     private func text(_ object: NSObject, _ question: Question) -> String {
         let answer = ask(object, question)
         return answer as? String ?? (answer as? NSAttributedString)?.string ?? ""
@@ -117,6 +126,10 @@ struct NamesTests {
         #expect(controls.count >= count, "\(window) gives \(controls.count) controls: \(controls.map(\.name))")
         for part in controls where part.name.isEmpty {
             Issue.record("\(window): \(part.role) \"\(part.value)\" has no name, in \(part.place)")
+        }
+        // Of a text with both, VoiceOver reads the value and not the name.
+        for part in parts where part.role == "AXStaticText" && !part.name.isEmpty && !part.value.isEmpty {
+            Issue.record("\(window): \"\(part.name)\" is read as \"\(part.value)\"")
         }
     }
 
@@ -138,6 +151,11 @@ struct NamesTests {
             }
             named(parts, atLeast: 12, "\(space)")
             if space == .mail { #expect(subject(parts), "a row says its subject") }
+            #expect(!parts.contains { $0.role == "AXStaticText" && $0.selected }, "a mark on a row selects nothing")
+            let on = model.spaces.toggles.filter { toggle in
+                parts.contains { $0.role == "AXButton" && $0.name == toggle.spoken && $0.selected }
+            }
+            #expect(on.map(\.kind) == [space], "the switch says which space shows")
         }
     }
 

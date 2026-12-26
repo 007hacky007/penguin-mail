@@ -311,6 +311,10 @@ Two things leave a control without a name there: `labelsHidden()` on a text
 field with an empty prompt, and `accessibilityElement(children: .contain)`
 on the view that labels it.
 
+Two more make it say the wrong thing. `badge()` becomes the value of a row,
+and VoiceOver reads a text's value in place of its name. An SF Symbol with a
+tick counts as "selected", and so does the button or row around it.
+
 ## What the keyboard cannot reach
 
 Nothing known. The last four gaps closed in September 2026: the row
