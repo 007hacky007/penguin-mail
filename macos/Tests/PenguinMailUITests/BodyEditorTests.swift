@@ -178,6 +178,13 @@ struct BodyEditorTests {
         body.select(NSRange(location: 6, length: 0))
         #expect(body.returnPressed())
         #expect(body.lines().map(\.kind) == [.heading(level: 1), .paragraph])
+        body.insertText("First")
+        #expect(body.lines().map(\.kind) == [.heading(level: 1), .paragraph])
+        // Before its words, Return makes room above and the heading stays one.
+        body.select(NSRange(location: 0, length: 0))
+        #expect(body.returnPressed())
+        #expect(body.lines().map(\.kind) == [.paragraph, .heading(level: 1), .paragraph])
+        #expect(body.string == "\nAgenda\nFirst")
     }
 
     @Test func textPastedFromAnotherAppTakesTheBodysFonts() {
@@ -298,6 +305,35 @@ struct BodyEditorTests {
             // Rust reads the same kind from what goes out.
             #expect(bodyLines(html: body.html()).contains { $0.kind == kind && !$0.spans.isEmpty })
         }
+    }
+
+    @Test func aTableGoesOutAsItCameIn() {
+        let html =
+            "<table><tr><th>Day</th><th align=\"right\">Dish</th></tr>"
+            + "<tr><td>Mon</td><td align=\"right\">a | b</td></tr></table>"
+        let lines = bodyLines(html: html)
+        #expect(lines.contains { $0.kind == .tableRow })
+        let body = BodyText(lines: lines)
+        #expect(body.lines().map(\.table) == lines.map(\.table))
+        #expect(body.html() == bodyHtml(lines: lines))
+        #expect(body.html().contains("<table"))
+        // Return after the last row starts a paragraph.
+        let last = (body.string as NSString).range(of: "a | b")
+        body.select(NSRange(location: NSMaxRange(last), length: 0))
+        #expect(body.returnPressed())
+        body.insertText("Bye")
+        let after = body.lines()
+        #expect(after.filter { $0.kind == .tableRow }.count == 2)
+        #expect(after.first { $0.spans.map(\.text).joined() == "Bye" }?.kind == .paragraph)
+        // At the start of the first row it makes room above the table.
+        body.select(NSRange(location: (body.string as NSString).range(of: "Day").location, length: 0))
+        #expect(body.returnPressed())
+        #expect(body.lines().filter { $0.table?.header == true }.count == 1)
+        #expect(body.lines().filter { $0.kind == .tableRow }.count == 2)
+        // Made a paragraph, a row lets go of its table.
+        body.select(NSRange(location: 0, length: body.string.utf16.count))
+        body.setKind(.paragraph)
+        #expect(body.lines().allSatisfy { $0.table == nil })
     }
 
     @Test func aListLineMarksNoParagraphStyle() {
