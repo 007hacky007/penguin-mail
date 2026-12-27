@@ -18,6 +18,7 @@ the [releases page](https://github.com/c9dev/penguin-mail/releases).
 
 ### Fixed
 
+- A picture of more than 67 million pixels is no longer decoded for its thumbnail, for Quick Look, for a contact or in the composer. A 400 KB file could take 400 MB of memory, and a larger one several gigabytes, as soon as you opened the message. The same holds for a file whose size cannot be read. Quick Look hands both to your desktop's own viewer, and one in a message you write still goes out.
 - Folders in the sidebar have the same height as the other rows again. Each was 10 pixels taller, with or without subfolders.
 - Typing in the Move to or Labels menu and pressing Enter at once takes the folder or label you typed. The menu took the one at the top of the list if Enter came before it had caught up, so mail could end up in the wrong folder.
 - On Windows, a right-click on selected words in a message opens a menu with Copy. Nothing opened before.
@@ -26,6 +27,7 @@ the [releases page](https://github.com/c9dev/penguin-mail/releases).
 - Words pasted or typed between two bullets or numbers of a list are part of the message you send. They showed on screen but were left out of it.
 - On a Mac, Command+Delete in the message you are writing deletes to the start of the line. It did nothing before.
 - Ctrl+Backspace at the start of a list item takes the item out of the list, as Backspace does. It deleted a word of the item above. On a Mac, Control+H does the same, and no longer leaves a bullet or number in the middle of a line.
+- In a narrow window, the holiday greeting shows its whole Turn Off button. The button was cut to "…".
 - When a newsletter's page needs you to finish leaving the list, Open Page opens the page Penguin Mail loaded. The page could name another address before.
 - A message no longer fails to open with "The server asked Penguin Mail to wait" when the server only asks for a second or two. Penguin Mail waits and asks again.
 - Add to Calendar for a file with several events adds all of them on an Outlook account, not only the first.
@@ -56,6 +58,7 @@ the [releases page](https://github.com/c9dev/penguin-mail/releases).
 - A Fastmail or other JMAP account no longer stops syncing after the computer wakes from sleep, which left its messages on “Loading…”.
 - Mail syncs again soon after the computer wakes from sleep, instead of staying stuck on a connection the server dropped.
 - On a slow connection, a file you put in Google Drive is no longer given up after 30 seconds.
+- A reply to a message with a table that has no header row and no border keeps a space between the cells. Their words ran together before.
 
 ## 1.1.4 (2026-12-24)
 
